@@ -1,13 +1,13 @@
 {
  "schema": "rci-inbox/1",
- "generatedAt": "2026-12-02T16:45:06+00:00",
+ "generatedAt": "2026-12-02T22:23:48+00:00",
  "collector": "0.2.0",
  "sources": [
   {
    "source_id": "cj_newsroom",
    "name": "CJ뉴스룸",
-   "last_run": "2026-12-02T16:44:09+00:00",
-   "last_success": "2026-12-02T16:44:09+00:00",
+   "last_run": "2026-12-02T22:23:03+00:00",
+   "last_success": "2026-12-02T22:23:03+00:00",
    "consecutive_failures": 0,
    "last_error": null,
    "last_items": 0
@@ -15,8 +15,8 @@
   {
    "source_id": "hanwha_newsroom",
    "name": "한화 뉴스룸",
-   "last_run": "2026-12-02T16:44:13+00:00",
-   "last_success": "2026-12-02T16:44:13+00:00",
+   "last_run": "2026-12-02T22:23:07+00:00",
+   "last_success": "2026-12-02T22:23:07+00:00",
    "consecutive_failures": 0,
    "last_error": null,
    "last_items": 0
@@ -24,8 +24,8 @@
   {
    "source_id": "news_chosunbiz",
    "name": "조선비즈",
-   "last_run": "2026-12-02T16:45:06+00:00",
-   "last_success": "2026-12-02T16:45:06+00:00",
+   "last_run": "2026-12-02T22:23:48+00:00",
+   "last_success": "2026-12-02T22:23:48+00:00",
    "consecutive_failures": 0,
    "last_error": null,
    "last_items": 0
@@ -33,17 +33,17 @@
   {
    "source_id": "news_donga",
    "name": "동아일보(경제)",
-   "last_run": "2026-12-02T16:44:59+00:00",
+   "last_run": "2026-12-02T22:23:41+00:00",
    "last_success": "2026-12-02T11:01:07+00:00",
-   "consecutive_failures": 1,
-   "last_error": "TimeoutError: https://rss.donga.com/economy.xml",
+   "consecutive_failures": 2,
+   "last_error": "robots.txt 확인 실패 — 접속 실패(_ssl.c:994: The handshake operation timed out): https://rss.donga.com/robots.txt",
    "last_items": 0
   },
   {
    "source_id": "news_etnews",
    "name": "전자신문",
-   "last_run": "2026-12-02T16:45:02+00:00",
-   "last_success": "2026-12-02T16:45:02+00:00",
+   "last_run": "2026-12-02T22:23:44+00:00",
+   "last_success": "2026-12-02T22:23:44+00:00",
    "consecutive_failures": 0,
    "last_error": null,
    "last_items": 0
@@ -51,17 +51,17 @@
   {
    "source_id": "news_hankyung",
    "name": "한국경제(경제)",
-   "last_run": "2026-12-02T16:44:23+00:00",
+   "last_run": "2026-12-02T22:23:15+00:00",
    "last_success": "2026-12-02T16:44:23+00:00",
-   "consecutive_failures": 0,
-   "last_error": null,
+   "consecutive_failures": 1,
+   "last_error": "robots.txt 확인 실패 — HTTP 403: https://www.hankyung.com/robots.txt",
    "last_items": 0
   },
   {
    "source_id": "news_mk",
    "name": "매일경제(기업)",
-   "last_run": "2026-12-02T16:44:26+00:00",
-   "last_success": "2026-12-02T16:44:26+00:00",
+   "last_run": "2026-12-02T22:23:18+00:00",
+   "last_success": "2026-12-02T22:23:18+00:00",
    "consecutive_failures": 0,
    "last_error": null,
    "last_items": 0
@@ -69,8 +69,8 @@
   {
    "source_id": "news_mt",
    "name": "머니투데이",
-   "last_run": "2026-12-02T16:44:34+00:00",
-   "last_success": "2026-12-02T16:44:34+00:00",
+   "last_run": "2026-12-02T22:23:25+00:00",
+   "last_success": "2026-12-02T22:23:25+00:00",
    "consecutive_failures": 0,
    "last_error": null,
    "last_items": 0
@@ -78,8 +78,8 @@
   {
    "source_id": "news_newsis",
    "name": "뉴시스(경제)",
-   "last_run": "2026-12-02T16:44:31+00:00",
-   "last_success": "2026-12-02T16:44:31+00:00",
+   "last_run": "2026-12-02T22:23:22+00:00",
+   "last_success": "2026-12-02T22:23:22+00:00",
    "consecutive_failures": 0,
    "last_error": null,
    "last_items": 0
@@ -87,8 +87,8 @@
   {
    "source_id": "news_yna",
    "name": "연합뉴스(경제·산업)",
-   "last_run": "2026-12-02T16:44:20+00:00",
-   "last_success": "2026-12-02T16:44:20+00:00",
+   "last_run": "2026-12-02T22:23:14+00:00",
+   "last_success": "2026-12-02T22:23:14+00:00",
    "consecutive_failures": 0,
    "last_error": null,
    "last_items": 0
@@ -96,8 +96,8 @@
   {
    "source_id": "posco_newsroom",
    "name": "포스코 뉴스룸",
-   "last_run": "2026-12-02T16:44:06+00:00",
-   "last_success": "2026-12-02T16:44:06+00:00",
+   "last_run": "2026-12-02T22:22:56+00:00",
+   "last_success": "2026-12-02T22:22:56+00:00",
    "consecutive_failures": 0,
    "last_error": null,
    "last_items": 0
@@ -105,17 +105,17 @@
   {
    "source_id": "samsung_newsroom",
    "name": "삼성전자 뉴스룸",
-   "last_run": "2026-12-02T16:43:56+00:00",
-   "last_success": "2026-12-02T11:00:27+00:00",
-   "consecutive_failures": 1,
-   "last_error": "robots.txt 확인 실패 — HTTP 403: https://news.samsung.com/robots.txt",
+   "last_run": "2026-12-02T22:22:45+00:00",
+   "last_success": "2026-12-02T22:22:45+00:00",
+   "consecutive_failures": 0,
+   "last_error": null,
    "last_items": 0
   },
   {
    "source_id": "skhynix_newsroom",
    "name": "SK하이닉스 뉴스룸",
-   "last_run": "2026-12-02T16:44:01+00:00",
-   "last_success": "2026-12-02T16:44:01+00:00",
+   "last_run": "2026-12-02T22:22:51+00:00",
+   "last_success": "2026-12-02T22:22:51+00:00",
    "consecutive_failures": 0,
    "last_error": null,
    "last_items": 0
