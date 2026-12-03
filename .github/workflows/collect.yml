@@ -31,6 +31,8 @@ jobs:
   run:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    env:
+      TZ: Asia/Seoul   # 수집 시각·실행 기록을 한국 시간(+09:00)으로 남긴다(서버 기본값은 UTC)
     steps:
       - uses: actions/checkout@v4
 
