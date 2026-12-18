@@ -84,6 +84,16 @@ def signal_hit(title: str, kws: list[str]) -> str | None:
     return next((k for k in kws if k.lower() in t), None)
 
 
+def title_ok(src: dict, title: str) -> bool:
+    """제목 거르기. title_keywords가 있으면 그중 하나가 제목에 있어야 하고(언론 기사: 광고·경영 기사 제외),
+    exclude_title이 제목에 있으면 뺀다. 수집할 때와 inbox를 만들 때 모두 쓴다(이미 저장된 기사에도 적용)."""
+    t = title or ""
+    tk = src.get("title_keywords")
+    if tk and not any(k.lower() in t.lower() for k in tk):
+        return False
+    return not any(k in t for k in src.get("exclude_title", []))
+
+
 def strip_html(s: str) -> str:
     return html_to_text(s)["text"] if s and "<" in s else (s or "")
 
@@ -222,7 +232,7 @@ def collect_source(store: Store, fetcher: Fetcher, pool: list[dict], src: dict, 
         blob = " ".join([it["title"], it["description"], " ".join(it["categories"])])
         if not keyword_hit(blob, src.get("keywords", [])):
             continue
-        if any(k in it["title"] for k in src.get("exclude_title", [])):
+        if not title_ok(src, it["title"]):
             continue
         if src.get("require_company") and not match_company(it["title"], "", pool, None)["cname"]:
             continue
@@ -296,6 +306,8 @@ def export_signals(store: Store, cfg: dict, srcs: dict) -> list[dict]:
     for d in store.signal_documents():
         if d["pub_date"] and d["pub_date"] < since:
             continue
+        if d["source_id"] in srcs and not title_ok(srcs[d["source_id"]], d["title"]):
+            continue
         s = srcs.get(d["source_id"], {"id": d["source_id"], "name": d["source_id"], "type": "언론"})
         key = (d["cname"], re.sub(r"[\s\W_]+", "", d["title"] or ""))
         if key in seen:
@@ -316,6 +328,8 @@ def export_inbox(store: Store, cfg: dict, path: Path) -> int:
     cands = []
     for d in store.all_documents_with_extractions():
         if d["pub_date"] and d["pub_date"] < since:
+            continue
+        if d["source_id"] in srcs and not title_ok(srcs[d["source_id"]], d["title"]):
             continue
         stages = store.extractions(d["url"])
         s = srcs.get(d["source_id"], {"id": d["source_id"], "name": d["source_id"], "type": "공식"})
