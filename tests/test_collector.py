@@ -169,12 +169,14 @@ class NewsH(BaseHTTPRequestHandler):
             from urllib.parse import parse_qs, urlparse
             q = parse_qs(urlparse(self.path).query).get("query", [""])[0]
             items = [{"title": "<b>기아</b>, 하반기 신입사원 공개채용", "originallink": base + "/news/n1", "link": "https://n.news.naver.com/x",
-                      "description": "<b>기아</b>가 신입 채용을 실시한다", "pubDate": "Wed, 02 Sep 2026 09:00:00 +0900"}] if "기아" in q else []
+                      "description": "<b>기아</b>가 신입 채용을 실시한다", "pubDate": "Wed, 02 Sep 2026 09:00:00 +0900"},
+                     {"title": "<b>기아</b>, 하반기 신입사원 최종합격자 발표", "originallink": base + "/news/n2", "link": "https://n.news.naver.com/y",
+                      "description": "<b>기아</b>는 하반기 신입사원 공개채용 최종 합격자를 발표했다", "pubDate": "Mon, 30 Nov 2026 09:00:00 +0900"}] if "기아" in q else []
             body = json.dumps({"items": items}, ensure_ascii=False).encode("utf-8")
             ctype = "application/json"
         else:
             routes = {"/robots.txt": "robots.txt", "/feed/a": "news_feed_a.xml", "/feed/b": "news_feed_b.xml",
-                      "/news/a1": "news_article_hyundai.html", "/news/b1": "news_article_hyundai.html", "/news/n1": "news_article_kia.html"}
+                      "/news/a1": "news_article_hyundai.html", "/news/b1": "news_article_hyundai.html", "/news/n1": "news_article_kia.html", "/news/n2": "news_article_signal.html"}
             if p not in routes:
                 self.send_response(404)
                 self.end_headers()
@@ -243,12 +245,20 @@ class NewsFlow(unittest.TestCase):
         self.assertTrue(ki["url"].endswith("/news/n1"))
         self.assertEqual((ki["stages"]["doc"]["s"], ki["stages"]["test"]["s"]), ("2026-09-18", "2026-10-24"))
         self.assertTrue(NewsH.api_headers and set(NewsH.api_headers) == {"test-id"})
+        # 동향 후보: 날짜는 없지만 제목에 '최종합격' + 비교기업 → signals(일정 후보에는 안 들어감)
+        sig = ib["signals"]
+        self.assertEqual([(x["cname"], x["keyword"]) for x in sig], [("기아", "최종합격")], sig)
+        self.assertTrue(sig[0]["url"].endswith("/news/n2") and sig[0]["snippet"].startswith("기아는"))
+        self.assertNotIn("/news/n2", [c["url"][-8:] for c in ib["candidates"]])
+        st = {x["source_id"]: x for x in ib["sources"]}["naver_news"]
+        self.assertEqual((st["last_items"], st["last_signals"]), (1, 1))
         # 두 번째 실행: 이미 읽은 기사는 다시 요청하지 않고, 후보 id는 그대로
         n_a1 = NewsH.hits.count("/news/a1")
         ids = {c["id"] for c in ib["candidates"]}
         collect.main(["--config", self.cfg])
         self.assertEqual(NewsH.hits.count("/news/a1"), n_a1)
         self.assertEqual({c["id"] for c in self.inbox()["candidates"]}, ids)
+        self.assertEqual([x["id"] for x in self.inbox()["signals"]], [x["id"] for x in sig])
 
     def test_naver_without_key_is_skipped(self):
         import os

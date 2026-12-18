@@ -37,7 +37,7 @@ from rci.fetch import FetchError, Fetcher, html_to_text, parse_rss
 from rci.match import load_pool, match_company
 from rci.store import Store, now
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 HERE = Path(__file__).resolve().parent
 log = logging.getLogger("rci")
 
@@ -62,6 +62,7 @@ def load_config(path: Path) -> dict:
     cfg.setdefault("lookback_days", 450)
     cfg.setdefault("max_items_per_source", 30)
     cfg.setdefault("respect_robots", True)
+    cfg.setdefault("signal_lookback_days", 180)
     # 출처의 "preset": "news" → presets.news 설정을 기본값으로 깔고 출처에 적은 값이 덮어쓴다
     presets = cfg.get("presets", {})
     cfg["sources"] = [{**presets.get(s.get("preset"), {}), **s} for s in cfg.get("sources", [])]
@@ -72,21 +73,40 @@ def keyword_hit(text: str, kws: list[str]) -> bool:
     return any(k.lower() in (text or "").lower() for k in kws)
 
 
+# 동향 후보: 일정(날짜)을 못 뽑았어도 제목에 이런 말이 있으면 '참고 기사'로 남긴다(비교기업 매칭 필수)
+SIGNAL_DEFAULT = ["최종합격", "최종 합격", "합격자 발표", "합격 발표", "서류 발표", "서류 합격", "면접", "인적성", "직무적성",
+                  "GSAT", "SKCT", "HMAT", "필기", "공채", "공개채용", "신입사원", "신입 채용", "신입채용", "대졸 채용",
+                  "채용 규모", "채용 확대", "채용 축소", "채용 연기", "채용 일정", "채용 절차"]
+
+
+def signal_hit(title: str, kws: list[str]) -> str | None:
+    t = (title or "").lower()
+    return next((k for k in kws if k.lower() in t), None)
+
+
 def strip_html(s: str) -> str:
     return html_to_text(s)["text"] if s and "<" in s else (s or "")
 
 
-def process_page(store: Store, pool: list[dict], src: dict, url: str, title: str, text: str, pub: date | None) -> dict | None:
-    """문서 하나 처리: 일정 추출 → 기업 매칭 → 저장·변경 감지."""
+def process_page(store: Store, pool: list[dict], src: dict, url: str, title: str, text: str, pub: date | None, snippet: str = "") -> dict | None:
+    """문서 하나 처리: 일정 추출 → 기업 매칭 → 저장·변경 감지.
+    일정이 없어도 제목에 동향 키워드가 있고 비교기업이 매칭되면 '동향 후보'로 저장한다."""
     if not pub:
         pub = date.today()
     ex = extract_schedule(title, text, pub)
-    if not ex["stages"]:
-        log.info("  일정 없음: %s", title[:60])
-        return None
     m = match_company(title, text, pool, src.get("default_company"))
-    info = {**m, "year": ex["year"], "half": ex["half"], "kind": ex["kind"]}
     h = hashlib.sha1(text.encode("utf-8")).hexdigest()
+    if not ex["stages"]:
+        sig = signal_hit(title, src.get("signal_keywords") or SIGNAL_DEFAULT)
+        if not sig or not m["cname"]:
+            log.info("  일정 없음: %s", title[:60])
+            return None
+        snip = re.sub(r"\s+", " ", snippet or text.replace(title, "", 1)).strip()[:160]
+        info = {**m, "year": ex["year"], "half": ex["half"], "kind": ex["kind"], "signal": sig, "snippet": snip}
+        is_new = store.upsert_document(url, src["id"], title, pub.isoformat(), h, info)
+        log.info("  동향 %s | %s | 키워드 '%s'", m["cname"], title[:50], sig)
+        return {"new": is_new, "changes": 0, "signal": True}
+    info = {**m, "year": ex["year"], "half": ex["half"], "kind": ex["kind"]}
     is_new = store.upsert_document(url, src["id"], title, pub.isoformat(), h, info)
     changes = store.merge_extractions(url, ex["stages"])
     log.info("  %s %s | %s | %s", "신규" if is_new else ("변경" if changes else "동일"), m["cname"], title[:50], ", ".join(f"{k}={v['s']}" for k, v in ex["stages"].items()))
@@ -166,7 +186,7 @@ def collect_source(store: Store, fetcher: Fetcher, pool: list[dict], src: dict, 
     kind 'naver_news'      : 네이버 뉴스 검색 API로 Pool 기업마다 검색
     require_company: true  : 제목에 Pool 기업명이 있는 글만(언론사 피드처럼 여러 기업 기사가 섞인 출처용)
     """
-    stat = {"items": 0, "kept": 0, "new": 0, "changed": 0, "errors": []}
+    stat = {"items": 0, "kept": 0, "signals": 0, "new": 0, "changed": 0, "errors": []}
     since = date.today() - timedelta(days=cfg["lookback_days"])
     limit = int(src.get("max_items", cfg["max_items_per_source"]))
     if src.get("kind") == "naver_news":
@@ -208,18 +228,20 @@ def collect_source(store: Store, fetcher: Fetcher, pool: list[dict], src: dict, 
                 continue
         psrc = {**src, "default_company": src.get("default_company") or it.get("query_company")}
         try:
-            r = process_page(store, pool, psrc, it["link"], it["title"], text, it["pub"])
+            r = process_page(store, pool, psrc, it["link"], it["title"], text, it["pub"], strip_html(it["description"]))
         except Exception as e:  # 한 건의 오류가 전체를 멈추지 않게
             stat["errors"].append(f"처리 오류 {it['link']}: {type(e).__name__} {e}")
             log.exception("  처리 오류")
             continue
         store.mark_checked(it["link"], src["id"])
-        if r:
+        if r and r.get("signal"):
+            stat["signals"] += 1
+        elif r:
             stat["kept"] += 1
             stat["new"] += r["new"]
             stat["changed"] += 1 if r["changes"] else 0
     ok = feeds_ok > 0
-    store.source_result(src["id"], src["name"], ok, None if ok else "; ".join(stat["errors"])[:500], stat["kept"])
+    store.source_result(src["id"], src["name"], ok, None if ok else "; ".join(stat["errors"])[:500], stat["kept"], stat["signals"])
     return stat
 
 
@@ -252,6 +274,27 @@ def merge_duplicates(cands: list[dict]) -> list[dict]:
     return out
 
 
+def export_signals(store: Store, cfg: dict, srcs: dict) -> list[dict]:
+    """동향 후보(일정 없는 채용 기사). 같은 기업·같은 제목은 하나로 합친다."""
+    since = (date.today() - timedelta(days=cfg["signal_lookback_days"])).isoformat()
+    out, seen = [], {}
+    for d in store.signal_documents():
+        if d["pub_date"] and d["pub_date"] < since:
+            continue
+        s = srcs.get(d["source_id"], {"id": d["source_id"], "name": d["source_id"], "type": "언론"})
+        key = (d["cname"], re.sub(r"[\s\W_]+", "", d["title"] or ""))
+        if key in seen:
+            seen[key].setdefault("alsoReportedBy", []).append({"url": d["url"], "title": d["title"], "source": s["name"], "pubDate": d["pub_date"]})
+            continue
+        item = {"id": "s" + hashlib.sha1(d["url"].encode("utf-8")).hexdigest()[:15], "url": d["url"], "title": d["title"], "pubDate": d["pub_date"],
+                "source": {"id": s["id"], "name": s["name"], "type": s.get("type", "언론")}, "collectedAt": d["first_seen"],
+                "cname": d["cname"], "matchedBy": d["matched_by"], "year": d["year"], "half": d["half"], "kind": d["kind"],
+                "keyword": d["signal"], "snippet": d["snippet"] or ""}
+        seen[key] = item
+        out.append(item)
+    return out
+
+
 def export_inbox(store: Store, cfg: dict, path: Path) -> int:
     srcs = {s["id"]: s for s in cfg["sources"]}
     since = (date.today() - timedelta(days=cfg["lookback_days"])).isoformat()
@@ -273,7 +316,9 @@ def export_inbox(store: Store, cfg: dict, path: Path) -> int:
             "status": "자동 수집",
         })
     cands = merge_duplicates(cands)
-    out = {"schema": "rci-inbox/1", "generatedAt": now(), "collector": VERSION, "sources": store.statuses(), "candidates": cands}
+    signals = export_signals(store, cfg, srcs)
+    # signals는 0.3에서 추가한 칸: 예전 캘린더는 이 칸을 모르고 그냥 지나친다(candidates 형식은 그대로)
+    out = {"schema": "rci-inbox/1", "generatedAt": now(), "collector": VERSION, "sources": store.statuses(), "candidates": cands, "signals": signals}
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     tmp.replace(path)
@@ -328,11 +373,11 @@ def main(argv: list[str] | None = None) -> int:
                 log.info("== %s", src["name"])
                 st = collect_source(store, fetcher, pool, src, cfg)
                 summary[src["id"]] = st
-                log.info("== %s: 대상 %d · 일정 있음 %d · 신규 %d · 변경 %d · 오류 %d", src["name"], st["items"], st["kept"], st["new"], st["changed"], len(st["errors"]))
-                if st["errors"] and not st["kept"]:
+                log.info("== %s: 대상 %d · 일정 있음 %d · 동향 %d · 신규 %d · 변경 %d · 오류 %d", src["name"], st["items"], st["kept"], st.get("signals", 0), st["new"], st["changed"], len(st["errors"]))
+                if st["errors"] and not st["kept"] and not st.get("signals"):
                     code = 1
         n = export_inbox(store, cfg, base / cfg.get("inbox_file", "inbox.json"))
-        log.info("inbox.json 작성: 후보 %d건", n)
+        log.info("inbox.json 작성: 일정 후보 %d건", n)
         store.log_run(started, summary)
     finally:
         store.close()

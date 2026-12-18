@@ -16,7 +16,7 @@
       "require_company": true,
       "read_once": true,
       "default_company": null,
-      "keywords": ["공채", "신입사원", "신입 채용", "신입채용", "대졸 채용", "채용 일정", "채용 절차", "상반기 채용", "하반기 채용", "GSAT", "SKCT", "HMAT", "인적성", "직무적성"],
+      "keywords": ["공채", "신입사원", "신입 채용", "신입채용", "대졸 채용", "채용 일정", "채용 절차", "상반기 채용", "하반기 채용", "GSAT", "SKCT", "HMAT", "인적성", "직무적성", "최종합격", "최종 합격", "합격자 발표", "합격 발표", "서류 발표", "서류 합격", "채용 규모", "채용 확대", "채용 축소", "채용 연기"],
       "exclude_title": ["경력", "채용비리", "부정채용", "생산직", "인턴 후기"]
     },
     "official": {
@@ -67,7 +67,7 @@
       "preset": "news",
       "kind": "naver_news",
       "_설명": "네이버 검색 API 키가 있을 때만 동작(없으면 자동으로 건너뜀). README_actions.md 6장 참고.",
-      "queries": ["{name} 신입 채용", "{name} 공채"],
+      "queries": ["{name} 신입 채용", "{name} 공채", "{name} 최종합격"],
       "tiers": [],
       "display": 20,
       "max_items": 120

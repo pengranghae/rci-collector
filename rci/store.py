@@ -40,6 +40,12 @@ class Store:
         self.db = sqlite3.connect(path)
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)
+        # 0.3: 동향 후보(일정 없는 채용 기사)용 칸 — 예전 저장소에도 칸만 덧붙인다
+        for table, col in (("documents", "signal TEXT"), ("documents", "snippet TEXT"), ("source_status", "last_signals INTEGER DEFAULT 0")):
+            try:
+                self.db.execute(f"ALTER TABLE {table} ADD COLUMN {col}")
+            except sqlite3.OperationalError:
+                pass  # 이미 있음
 
     def close(self):
         self.db.commit()
@@ -50,11 +56,11 @@ class Store:
         """새 문서면 True."""
         t = now()
         row = self.db.execute("SELECT url FROM documents WHERE url=?", (url,)).fetchone()
-        vals = (source_id, title, pub, h, t, info.get("cname"), info.get("matchedBy"), json.dumps(info.get("entities", []), ensure_ascii=False), info.get("year"), info.get("half"), info.get("kind"))
+        vals = (source_id, title, pub, h, t, info.get("cname"), info.get("matchedBy"), json.dumps(info.get("entities", []), ensure_ascii=False), info.get("year"), info.get("half"), info.get("kind"), info.get("signal"), info.get("snippet"))
         if row:
-            self.db.execute("UPDATE documents SET source_id=?, title=?, pub_date=?, content_hash=?, last_checked=?, cname=?, matched_by=?, entities=?, year=?, half=?, kind=? WHERE url=?", (*vals, url))
+            self.db.execute("UPDATE documents SET source_id=?, title=?, pub_date=?, content_hash=?, last_checked=?, cname=?, matched_by=?, entities=?, year=?, half=?, kind=?, signal=?, snippet=? WHERE url=?", (*vals, url))
             return False
-        self.db.execute("INSERT INTO documents (source_id,title,pub_date,content_hash,last_checked,cname,matched_by,entities,year,half,kind,url,first_seen) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)", (*vals, url, t))
+        self.db.execute("INSERT INTO documents (source_id,title,pub_date,content_hash,last_checked,cname,matched_by,entities,year,half,kind,signal,snippet,url,first_seen) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (*vals, url, t))
         return True
 
     def document(self, url: str):
@@ -91,6 +97,10 @@ class Store:
     def all_documents_with_extractions(self):
         return self.db.execute("SELECT d.* FROM documents d WHERE EXISTS (SELECT 1 FROM extractions x WHERE x.url=d.url) ORDER BY d.pub_date DESC").fetchall()
 
+    def signal_documents(self):
+        """동향 후보: 동향 키워드가 있고 일정 추출값이 없는 문서."""
+        return self.db.execute("SELECT d.* FROM documents d WHERE d.signal IS NOT NULL AND NOT EXISTS (SELECT 1 FROM extractions x WHERE x.url=d.url) ORDER BY d.pub_date DESC, d.first_seen").fetchall()
+
     # ---- 이미 읽은 기사(일정 유무와 상관없이) ----
     def was_checked(self, url: str) -> bool:
         return self.db.execute("SELECT 1 FROM checked WHERE url=?", (url,)).fetchone() is not None
@@ -99,15 +109,15 @@ class Store:
         self.db.execute("INSERT OR REPLACE INTO checked (url, source_id, checked_at) VALUES (?,?,?)", (url, source_id, now()))
 
     # ---- 출처 상태 ----
-    def source_result(self, source_id: str, name: str, ok: bool, error: str | None, items: int):
+    def source_result(self, source_id: str, name: str, ok: bool, error: str | None, items: int, signals: int = 0):
         t = now()
         row = self.db.execute("SELECT * FROM source_status WHERE source_id=?", (source_id,)).fetchone()
         if not row:
             self.db.execute("INSERT INTO source_status (source_id,name,consecutive_failures) VALUES (?,?,0)", (source_id, name))
         if ok:
-            self.db.execute("UPDATE source_status SET name=?, last_run=?, last_success=?, consecutive_failures=0, last_error=NULL, last_items=? WHERE source_id=?", (name, t, t, items, source_id))
+            self.db.execute("UPDATE source_status SET name=?, last_run=?, last_success=?, consecutive_failures=0, last_error=NULL, last_items=?, last_signals=? WHERE source_id=?", (name, t, t, items, signals, source_id))
         else:
-            self.db.execute("UPDATE source_status SET name=?, last_run=?, consecutive_failures=consecutive_failures+1, last_error=?, last_items=? WHERE source_id=?", (name, t, error, items, source_id))
+            self.db.execute("UPDATE source_status SET name=?, last_run=?, consecutive_failures=consecutive_failures+1, last_error=?, last_items=?, last_signals=? WHERE source_id=?", (name, t, error, items, signals, source_id))
 
     def statuses(self) -> list[dict]:
         return [dict(r) for r in self.db.execute("SELECT * FROM source_status ORDER BY source_id")]
