@@ -1,13 +1,13 @@
 {
  "schema": "rci-inbox/1",
- "generatedAt": "2026-12-18T13:26:23+09:00",
+ "generatedAt": "2026-12-18T18:36:05+09:00",
  "collector": "0.3.0",
  "sources": [
   {
    "source_id": "cj_newsroom",
    "name": "CJ뉴스룸",
-   "last_run": "2026-12-18T13:14:43+09:00",
-   "last_success": "2026-12-18T13:14:43+09:00",
+   "last_run": "2026-12-18T18:26:24+09:00",
+   "last_success": "2026-12-18T18:26:24+09:00",
    "consecutive_failures": 0,
    "last_error": null,
    "last_items": 0,
@@ -16,8 +16,8 @@
   {
    "source_id": "hanwha_newsroom",
    "name": "한화 뉴스룸",
-   "last_run": "2026-12-18T13:14:47+09:00",
-   "last_success": "2026-12-18T13:14:47+09:00",
+   "last_run": "2026-12-18T18:26:28+09:00",
+   "last_success": "2026-12-18T18:26:28+09:00",
    "consecutive_failures": 0,
    "last_error": null,
    "last_items": 0,
@@ -26,18 +26,18 @@
   {
    "source_id": "naver_news",
    "name": "네이버 뉴스 검색(Pool 기업별)",
-   "last_run": "2026-12-18T13:26:23+09:00",
-   "last_success": "2026-12-18T13:26:23+09:00",
+   "last_run": "2026-12-18T18:36:04+09:00",
+   "last_success": "2026-12-18T18:36:04+09:00",
    "consecutive_failures": 0,
    "last_error": null,
-   "last_items": 42,
-   "last_signals": 5
+   "last_items": 25,
+   "last_signals": 24
   },
   {
    "source_id": "news_chosunbiz",
    "name": "조선비즈",
-   "last_run": "2026-12-18T13:15:19+09:00",
-   "last_success": "2026-12-18T13:15:19+09:00",
+   "last_run": "2026-12-18T18:27:10+09:00",
+   "last_success": "2026-12-18T18:27:10+09:00",
    "consecutive_failures": 0,
    "last_error": null,
    "last_items": 0,
@@ -46,8 +46,8 @@
   {
    "source_id": "news_donga",
    "name": "동아일보(경제)",
-   "last_run": "2026-12-18T13:15:12+09:00",
-   "last_success": "2026-12-18T13:15:12+09:00",
+   "last_run": "2026-12-18T18:27:03+09:00",
+   "last_success": "2026-12-18T18:27:03+09:00",
    "consecutive_failures": 0,
    "last_error": null,
    "last_items": 0,
@@ -56,8 +56,8 @@
   {
    "source_id": "news_etnews",
    "name": "전자신문",
-   "last_run": "2026-12-18T13:15:15+09:00",
-   "last_success": "2026-12-18T13:15:15+09:00",
+   "last_run": "2026-12-18T18:27:07+09:00",
+   "last_success": "2026-12-18T18:27:07+09:00",
    "consecutive_failures": 0,
    "last_error": null,
    "last_items": 0,
@@ -66,18 +66,18 @@
   {
    "source_id": "news_hankyung",
    "name": "한국경제(경제)",
-   "last_run": "2026-12-18T13:14:57+09:00",
+   "last_run": "2026-12-18T18:26:35+09:00",
    "last_success": "2026-12-18T13:14:57+09:00",
-   "consecutive_failures": 0,
-   "last_error": null,
+   "consecutive_failures": 1,
+   "last_error": "robots.txt 확인 실패 — HTTP 403: https://www.hankyung.com/robots.txt",
    "last_items": 0,
    "last_signals": 0
   },
   {
    "source_id": "news_mk",
    "name": "매일경제(기업)",
-   "last_run": "2026-12-18T13:15:00+09:00",
-   "last_success": "2026-12-18T13:15:00+09:00",
+   "last_run": "2026-12-18T18:26:38+09:00",
+   "last_success": "2026-12-18T18:26:38+09:00",
    "consecutive_failures": 0,
    "last_error": null,
    "last_items": 0,
@@ -86,8 +86,8 @@
   {
    "source_id": "news_mt",
    "name": "머니투데이",
-   "last_run": "2026-12-18T13:15:08+09:00",
-   "last_success": "2026-12-18T13:15:08+09:00",
+   "last_run": "2026-12-18T18:26:45+09:00",
+   "last_success": "2026-12-18T18:26:45+09:00",
    "consecutive_failures": 0,
    "last_error": null,
    "last_items": 0,
@@ -96,8 +96,8 @@
   {
    "source_id": "news_newsis",
    "name": "뉴시스(경제)",
-   "last_run": "2026-12-18T13:15:04+09:00",
-   "last_success": "2026-12-18T13:15:04+09:00",
+   "last_run": "2026-12-18T18:26:42+09:00",
+   "last_success": "2026-12-18T18:26:42+09:00",
    "consecutive_failures": 0,
    "last_error": null,
    "last_items": 0,
@@ -106,8 +106,8 @@
   {
    "source_id": "news_yna",
    "name": "연합뉴스(경제·산업)",
-   "last_run": "2026-12-18T13:14:54+09:00",
-   "last_success": "2026-12-18T13:14:54+09:00",
+   "last_run": "2026-12-18T18:26:35+09:00",
+   "last_success": "2026-12-18T18:26:35+09:00",
    "consecutive_failures": 0,
    "last_error": null,
    "last_items": 0,
@@ -116,8 +116,8 @@
   {
    "source_id": "posco_newsroom",
    "name": "포스코 뉴스룸",
-   "last_run": "2026-12-18T13:14:39+09:00",
-   "last_success": "2026-12-18T13:14:39+09:00",
+   "last_run": "2026-12-18T18:26:21+09:00",
+   "last_success": "2026-12-18T18:26:21+09:00",
    "consecutive_failures": 0,
    "last_error": null,
    "last_items": 0,
@@ -126,8 +126,8 @@
   {
    "source_id": "samsung_newsroom",
    "name": "삼성전자 뉴스룸",
-   "last_run": "2026-12-18T13:14:31+09:00",
-   "last_success": "2026-12-18T13:14:31+09:00",
+   "last_run": "2026-12-18T18:26:10+09:00",
+   "last_success": "2026-12-18T18:26:10+09:00",
    "consecutive_failures": 0,
    "last_error": null,
    "last_items": 0,
@@ -136,143 +136,15 @@
   {
    "source_id": "skhynix_newsroom",
    "name": "SK하이닉스 뉴스룸",
-   "last_run": "2026-12-18T13:14:35+09:00",
-   "last_success": "2026-12-18T12:20:42+09:00",
-   "consecutive_failures": 1,
-   "last_error": "robots.txt 확인 실패 — HTTP 403: https://news.skhynix.co.kr/robots.txt",
+   "last_run": "2026-12-18T18:26:15+09:00",
+   "last_success": "2026-12-18T18:26:15+09:00",
+   "consecutive_failures": 0,
+   "last_error": null,
    "last_items": 0,
    "last_signals": 0
   }
  ],
  "candidates": [
-  {
-   "id": "0ddd0ffed482a45c",
-   "url": "http://www.newsroad.co.kr/news/articleView.html?idxno=69687",
-   "title": "AI가 신입사원 일 맡으면… 삼성전자·SK하이닉스의 10년 뒤 숙련인력은",
-   "pubDate": "2026-12-16",
-   "source": {
-    "id": "naver_news",
-    "name": "네이버 뉴스 검색(Pool 기업별)",
-    "type": "언론"
-   },
-   "collectedAt": "2026-12-18T13:21:15+09:00",
-   "lastCheckedAt": "2026-12-18T13:21:15+09:00",
-   "cname": "삼성전자",
-   "matchedBy": "제목",
-   "entities": [],
-   "year": 2026,
-   "half": "상",
-   "kind": "신입",
-   "stages": {
-    "doc": {
-     "s": "2026-06-30",
-     "e": "2026-06-30",
-     "p": "m",
-     "raw": "SK하이닉스는 지난 6월 신입사원 수시채용부터 학력 제한을 전면 폐지했다"
-    },
-    "post": {
-     "s": "2026-06-01",
-     "e": "2026-06-01",
-     "p": "m",
-     "raw": "SK하이닉스는 지난 6월 신입사원 수시채용부터 학력 제한을 전면 폐지했다"
-    }
-   },
-   "changes": [],
-   "status": "자동 수집"
-  },
-  {
-   "id": "f5d020b0bbbcdee9",
-   "url": "https://www.news2day.co.kr/article/20261205500041",
-   "title": "[광고로 본 경영 - HD현대 ①] 정기선 회장의 '큰일', CF 30초에 담다",
-   "pubDate": "2026-12-09",
-   "source": {
-    "id": "naver_news",
-    "name": "네이버 뉴스 검색(Pool 기업별)",
-    "type": "언론"
-   },
-   "collectedAt": "2026-12-18T13:25:13+09:00",
-   "lastCheckedAt": "2026-12-18T13:25:13+09:00",
-   "cname": "HD현대",
-   "matchedBy": "제목",
-   "entities": [],
-   "year": 2026,
-   "half": "상",
-   "kind": "신입",
-   "stages": {
-    "join": {
-     "s": "2021-10-01",
-     "e": "2021-10-31",
-     "p": "m",
-     "raw": "2009년 현대중공업 재무팀 대리로 입사해 2021년 10월 사장 승진과 함께 지주사와 조선 중간지주사 대표를 맡았다"
-    }
-   },
-   "changes": [],
-   "status": "자동 수집"
-  },
-  {
-   "id": "13282f86c64db68e",
-   "url": "http://www.issuenbiz.com/news/articleView.html?idxno=82312",
-   "title": "[뉴스이슈&비즈] SK하이닉스, 빅테크별 전담조직 가동…'맞춤형 AI 메모...",
-   "pubDate": "2026-12-04",
-   "source": {
-    "id": "naver_news",
-    "name": "네이버 뉴스 검색(Pool 기업별)",
-    "type": "언론"
-   },
-   "collectedAt": "2026-12-18T13:21:36+09:00",
-   "lastCheckedAt": "2026-12-18T13:21:36+09:00",
-   "cname": "SK하이닉스",
-   "matchedBy": "제목",
-   "entities": [],
-   "year": 2026,
-   "half": "하",
-   "kind": "신입",
-   "stages": {
-    "doc": {
-     "s": "2026-12-14",
-     "e": "2026-12-14",
-     "p": "d",
-     "raw": "서류 접수는 14일까지 쌍용건설 채용 홈페이지에서 받는다"
-    }
-   },
-   "changes": [],
-   "status": "자동 수집"
-  },
-  {
-   "id": "3c2af35749a29f8a",
-   "url": "https://www.asiaa.co.kr/news/articleView.html?idxno=272975",
-   "title": "[A 주간 서머리] 경제·산업계 \"한은, 기준금리 3.25%로 인상...삼성전자...",
-   "pubDate": "2026-11-27",
-   "source": {
-    "id": "naver_news",
-    "name": "네이버 뉴스 검색(Pool 기업별)",
-    "type": "언론"
-   },
-   "collectedAt": "2026-12-18T13:25:47+09:00",
-   "lastCheckedAt": "2026-12-18T13:25:47+09:00",
-   "cname": "삼성전자",
-   "matchedBy": "제목",
-   "entities": [],
-   "year": 2026,
-   "half": "하",
-   "kind": "신입",
-   "stages": {
-    "doc": {
-     "s": "2026-08-31",
-     "e": "2026-08-31",
-     "p": "m",
-     "raw": "앞서 정부는 지난해 8월 '석유화학산업 재도약 추진 방향' 발표 이후 나프타분해시설(NCC)·프로판탈수소화(PDH) 기업 16곳에서 재편안을 접수했다"
-    },
-    "post": {
-     "s": "2026-08-01",
-     "e": "2026-08-01",
-     "p": "m",
-     "raw": "앞서 정부는 지난해 8월 '석유화학산업 재도약 추진 방향' 발표 이후 나프타분해시설(NCC)·프로판탈수소화(PDH) 기업 16곳에서 재편안을 접수했다"
-    }
-   },
-   "changes": [],
-   "status": "자동 수집"
-  },
   {
    "id": "c38d5f64e94974b8",
    "url": "https://www.job-post.co.kr/news/articleView.html?idxno=241092",
@@ -332,7 +204,7 @@
    "status": "자동 수집"
   },
   {
-   "id": "8b026e7f69df63de",
+   "id": "84a6fb6a5d168c4e",
    "url": "https://www.joongang.co.kr/article/25478869",
    "title": "AI 커닝에 기업채용도 비상…삼성·SK “응시자 안경 대면 검사”",
    "pubDate": "2026-11-16",
@@ -350,87 +222,11 @@
    "half": "하",
    "kind": "신입",
    "stages": {
-    "doc": {
-     "s": "2026-11-17",
-     "e": "2026-11-17",
-     "p": "d",
-     "raw": "SK하이닉스도 오는 17일까지 생산직 신입사원 원서를 접수 중이다"
-    },
     "post": {
      "s": "2026-09-01",
      "e": "2026-09-01",
      "p": "m",
      "raw": "삼성그룹은 지난 9월부터 19개 계열사의 하반기 공채 절차를 진행 중이다"
-    }
-   },
-   "changes": [],
-   "status": "자동 수집"
-  },
-  {
-   "id": "fe8b331367153c1b",
-   "url": "http://www.wsobi.com/news/articleView.html?idxno=321503",
-   "title": "현대자동차, 2027 충청 유니버시아드대회 후원 협약 체결·'하이테크 탤...",
-   "pubDate": "2026-11-11",
-   "source": {
-    "id": "naver_news",
-    "name": "네이버 뉴스 검색(Pool 기업별)",
-    "type": "언론"
-   },
-   "collectedAt": "2026-12-18T13:22:35+09:00",
-   "lastCheckedAt": "2026-12-18T13:22:35+09:00",
-   "cname": "현대자동차",
-   "matchedBy": "제목",
-   "entities": [],
-   "year": 2026,
-   "half": "상",
-   "kind": "신입",
-   "stages": {
-    "doc": {
-     "s": "2026-11-11",
-     "e": "2026-11-11",
-     "p": "d",
-     "raw": "인턴십 참여를 희망하는 지원자는 11월 11일 오전 9시부터 11월 30일 오후 5시까지 현대차 채용 홈페이지를 통해 접수할 수 있다"
-    },
-    "int1": {
-     "s": "2027-02-01",
-     "e": "2027-02-28",
-     "p": "m",
-     "raw": "선발 절차는 서류전형, 인적성검사, 면접전형 순으로 진행되며, 1차 면접 합격자는 내년 2월부터 약 3주간 ▲기초 기술교육 ▲서비스엔지니어 역할 학습 ▲하이테크센터 현장 실습 등으로 구성된 인턴십 프로그램에 참여하게 된다"
-    }
-   },
-   "changes": [],
-   "status": "자동 수집"
-  },
-  {
-   "id": "ae0dca44a6a494ca",
-   "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=503009",
-   "title": "현대차, '하이테크 탤런트 트랙' 인턴십 지원자 모집",
-   "pubDate": "2026-11-11",
-   "source": {
-    "id": "naver_news",
-    "name": "네이버 뉴스 검색(Pool 기업별)",
-    "type": "언론"
-   },
-   "collectedAt": "2026-12-18T13:22:40+09:00",
-   "lastCheckedAt": "2026-12-18T13:22:40+09:00",
-   "cname": "현대자동차",
-   "matchedBy": "제목",
-   "entities": [],
-   "year": 2026,
-   "half": "하",
-   "kind": "인턴",
-   "stages": {
-    "doc": {
-     "s": "2026-11-11",
-     "e": "2026-11-11",
-     "p": "d",
-     "raw": "현대자동차가 하이테크 서비스 인재를 발굴하기 위한 채용전환형 인턴십 프로그램 ‘하이테크 탤런트 트랙’ 지원자를 모집한다고 11일 밝혔다"
-    },
-    "int1": {
-     "s": "2027-02-01",
-     "e": "2027-02-28",
-     "p": "m",
-     "raw": "선발 절차는 서류전형, 인적성검사, 면접전형 순으로 진행되며, 1차 면접 합격자는 내년 2월부터 약 3주간 기초 기술교육·서비스엔지니어 역할 학습·하이테크센터 현장 실습으로 구성된 인턴십에 참여한다"
     }
    },
    "changes": [],
@@ -478,18 +274,18 @@
    "status": "자동 수집"
   },
   {
-   "id": "4446e1615c4ab170",
-   "url": "http://www.choicenews.co.kr/news/articleView.html?idxno=173080",
-   "title": "현대자동차, '하이테크 탤런트 트랙' 지원자 모집..역할은?",
-   "pubDate": "2026-11-11",
+   "id": "8800e769e19bbf83",
+   "url": "https://www.upkoreanews.kr/news/articleView.html?idxno=100877",
+   "title": "[창간22주년 특집: 하나의 CJ, 더 큰 미래]③ CJ그룹, 70년 공채 전통에...",
+   "pubDate": "2026-10-28",
    "source": {
     "id": "naver_news",
     "name": "네이버 뉴스 검색(Pool 기업별)",
     "type": "언론"
    },
-   "collectedAt": "2026-12-18T13:22:44+09:00",
-   "lastCheckedAt": "2026-12-18T13:22:44+09:00",
-   "cname": "현대자동차",
+   "collectedAt": "2026-12-18T18:34:53+09:00",
+   "lastCheckedAt": "2026-12-18T18:34:53+09:00",
+   "cname": "CJ그룹",
    "matchedBy": "제목",
    "entities": [],
    "year": 2026,
@@ -497,51 +293,16 @@
    "kind": "신입",
    "stages": {
     "doc": {
-     "s": "2026-11-30",
-     "e": "2026-11-30",
+     "s": "2026-09-16",
+     "e": "2026-09-16",
      "p": "d",
-     "raw": "11월 11일부터 오는 30일까지 현대자동차 채용 홈페이지 통해 접수"
+     "raw": "CJ그룹은 지난 9월 16일 2026년 하반기 신입사원 공개채용을 시작하면서 모집 규모를 전년 동기보다 40% 이상 확대했다고 밝혔다"
     },
-    "int1": {
-     "s": "2027-02-01",
-     "e": "2027-02-28",
+    "fin": {
+     "s": "2027-01-01",
+     "e": "2027-01-31",
      "p": "m",
-     "raw": "선발 절차는 서류전형, 인적성검사, 면접전형 순으로 진행되며, 1차 면접 합격자는 내년 2월부터 약 3주간 ▲기초 기술교육 ▲서비스엔지니어 역할 학습 ▲하이테크센터 현장 실습 등으로 구성된 인턴십 프로그램에 참여하게 된다"
-    },
-    "post": {
-     "s": "2026-11-11",
-     "e": "2026-11-11",
-     "p": "d",
-     "raw": "11월 11일부터 오는 30일까지 현대자동차 채용 홈페이지 통해 접수"
-    }
-   },
-   "changes": [],
-   "status": "자동 수집"
-  },
-  {
-   "id": "2959260d886b052e",
-   "url": "https://www.bloter.net/news/articleView.html?idxno=678319",
-   "title": "[어바웃C] 송치영 포스코이앤씨 대표, 흑자경영 속 '안전대책' 관심",
-   "pubDate": "2026-11-11",
-   "source": {
-    "id": "naver_news",
-    "name": "네이버 뉴스 검색(Pool 기업별)",
-    "type": "언론"
-   },
-   "collectedAt": "2026-12-18T13:24:30+09:00",
-   "lastCheckedAt": "2026-12-18T13:24:30+09:00",
-   "cname": "포스코그룹",
-   "matchedBy": "제목",
-   "entities": [],
-   "year": 2026,
-   "half": "상",
-   "kind": "신입",
-   "stages": {
-    "post": {
-     "s": "2026-09-30",
-     "e": "2026-09-30",
-     "p": "d",
-     "raw": "9월30일 접수를 시작한 신안산선 3-2공구 계약직 채용공고에는 보건 직무가 포함됐고 지원 요건으로 보건관리자 선임이 가능한 자격증이 제시됐다"
+     "raw": "이번 하반기 공채 지원서 접수는 지난 9월 30일 마감됐으며, 계열사별 전형을 거쳐 선발된 최종 합격자는 2027년 1월 그룹 입문교육에 참여할 예정이다"
     }
    },
    "changes": [],
@@ -693,56 +454,46 @@
    "status": "자동 수집"
   },
   {
-   "id": "8eb80632287957eb",
-   "url": "https://www.news2day.co.kr/article/20261026500012",
-   "title": "[JOB리포트] 삼성 GSAT부터 기아·HD현대 AI활용 평가까지…취준생의 '맞...",
-   "pubDate": "2026-10-26",
+   "id": "f7eede7f1ff2d277",
+   "url": "http://www.ttlnews.com/news/articleView.html?idxno=3154964",
+   "title": "삼성, 2026년 하반기 GSAT… 19개 관계사 참여해 미래 기술인력 선발",
+   "pubDate": "2026-10-25",
    "source": {
     "id": "naver_news",
     "name": "네이버 뉴스 검색(Pool 기업별)",
     "type": "언론"
    },
-   "collectedAt": "2026-12-18T13:22:27+09:00",
-   "lastCheckedAt": "2026-12-18T13:22:27+09:00",
+   "collectedAt": "2026-12-18T13:21:05+09:00",
+   "lastCheckedAt": "2026-12-18T13:21:05+09:00",
    "cname": "삼성그룹",
    "matchedBy": "제목",
    "entities": [
     "삼성전자",
     "삼성디스플레이",
-    "삼성바이오로직스",
+    "삼성SDI",
     "삼성물산"
    ],
    "year": 2026,
    "half": "하",
    "kind": "신입",
    "stages": {
-    "doc": {
-     "s": "2026-09-30",
-     "e": "2026-09-30",
-     "p": "m",
-     "raw": "지난 9월 지원서 접수에 이어 직무적합성 평가와 GSAT를 진행했으며, 면접과 건강검진 등을 거쳐 신입사원을 선발할 예정이다"
-    },
-    "int1": {
-     "s": "2026-10-16",
-     "e": "2026-10-16",
-     "p": "d",
-     "raw": "리멤버앤컴퍼니는 ‘Senior Growth Marketer’ 10월 16일 하반기 경력직 채용공고에서 서류와 과제, 두 차례 면접으로 이어지는 절차를 안내하면서 과제 제출자에게 소정의 과제비를 지급한다고 명시했다"
-    },
-    "post": {
-     "s": "2026-09-01",
-     "e": "2026-09-01",
-     "p": "m",
-     "raw": "지난 9월 지원서 접수에 이어 직무적합성 평가와 GSAT를 진행했으며, 면접과 건강검진 등을 거쳐 신입사원을 선발할 예정이다"
-    },
     "test": {
      "s": "2026-10-24",
      "e": "2026-10-25",
      "p": "d",
-     "raw": "[뉴스투데이=이은지 기자] 삼성이 지난 24~25일 하반기 신입사원 공개채용을 위한 삼성직무적성검사(GSAT)를 실시했다"
+     "raw": "삼성은 10월 24일부터 25일까지 이틀간 2026년도 하반기 삼성직무적성검사(GSAT)를 온라인으로 실시했다"
     }
    },
    "changes": [],
-   "status": "자동 수집"
+   "status": "자동 수집",
+   "alsoReportedBy": [
+    {
+     "url": "https://www.news2day.co.kr/article/20261026500012",
+     "title": "[JOB리포트] 삼성 GSAT부터 기아·HD현대 AI활용 평가까지…취준생의 '맞...",
+     "source": "네이버 뉴스 검색(Pool 기업별)",
+     "pubDate": "2026-10-26"
+    }
+   ]
   },
   {
    "id": "78662162df56c16c",
@@ -857,41 +608,7 @@
    "status": "자동 수집"
   },
   {
-   "id": "f7eede7f1ff2d277",
-   "url": "http://www.ttlnews.com/news/articleView.html?idxno=3154964",
-   "title": "삼성, 2026년 하반기 GSAT… 19개 관계사 참여해 미래 기술인력 선발",
-   "pubDate": "2026-10-25",
-   "source": {
-    "id": "naver_news",
-    "name": "네이버 뉴스 검색(Pool 기업별)",
-    "type": "언론"
-   },
-   "collectedAt": "2026-12-18T13:21:05+09:00",
-   "lastCheckedAt": "2026-12-18T13:21:05+09:00",
-   "cname": "삼성그룹",
-   "matchedBy": "제목",
-   "entities": [
-    "삼성전자",
-    "삼성디스플레이",
-    "삼성SDI",
-    "삼성물산"
-   ],
-   "year": 2026,
-   "half": "하",
-   "kind": "신입",
-   "stages": {
-    "test": {
-     "s": "2026-10-24",
-     "e": "2026-10-25",
-     "p": "d",
-     "raw": "삼성은 10월 24일부터 25일까지 이틀간 2026년도 하반기 삼성직무적성검사(GSAT)를 온라인으로 실시했다"
-    }
-   },
-   "changes": [],
-   "status": "자동 수집"
-  },
-  {
-   "id": "f293e8ae4d75bc3d",
+   "id": "8d784bf2134ba8d9",
    "url": "https://www.mk.co.kr/article/12185238",
    "title": "삼성그룹, 하반기 GSAT 실시 … AI·반도체·바이오 채용 확대",
    "pubDate": "2026-10-25",
@@ -923,18 +640,6 @@
      "e": "2026-09-30",
      "p": "m",
      "raw": "삼성은 올해 9월 지원서 접수를 시작으로 하반기 공채 절차를 밟고 있다"
-    },
-    "fin": {
-     "s": "2026-12-01",
-     "e": "2026-12-31",
-     "p": "m",
-     "raw": "GSAT를 통과한 지원자들을 대상으로 11월에 면접을 거쳐 12월에 최종 합격자를 발표할 예정이었어요"
-    },
-    "int1": {
-     "s": "2026-11-01",
-     "e": "2026-11-30",
-     "p": "m",
-     "raw": "GSAT 이후 11월에 면접, 건강검진 등을 거쳐 최종 합격 여부가 결정된다"
     },
     "post": {
      "s": "2026-09-01",
@@ -997,6 +702,135 @@
      "e": "2026-10-25",
      "p": "d",
      "raw": "삼성전자 등 19개 관계사 참여...24~25일 온라인 GSAT 실시"
+    }
+   },
+   "changes": [],
+   "status": "자동 수집"
+  },
+  {
+   "id": "5dd337bdabd928bc",
+   "url": "https://www.newstnt.com/news/articleView.html?idxno=724783",
+   "title": "천안공업고등학교, 3학년 재학생 2명 한국항공우주산업(KAI) 채용연계과...",
+   "pubDate": "2026-10-25",
+   "source": {
+    "id": "naver_news",
+    "name": "네이버 뉴스 검색(Pool 기업별)",
+    "type": "언론"
+   },
+   "collectedAt": "2026-12-18T18:33:38+09:00",
+   "lastCheckedAt": "2026-12-18T18:33:38+09:00",
+   "cname": "KAI",
+   "matchedBy": "제목",
+   "entities": [],
+   "year": 2026,
+   "half": "하",
+   "kind": "신입",
+   "stages": {
+    "fin": {
+     "s": "2026-10-23",
+     "e": "2026-10-23",
+     "p": "d",
+     "raw": "천안공업고등학교는 지난 23일 3학년 재학생 2명이 대한민국 항공우주 대표 기업인 한국항공우주산업(KAI) 채용연계과정에 최종 합격하는 쾌거를 달성했다고 밝혔다"
+    }
+   },
+   "changes": [],
+   "status": "자동 수집"
+  },
+  {
+   "id": "6e99581172b7d352",
+   "url": "https://www.mt.co.kr/industry/2026/10/26/2026102510091114459",
+   "title": "삼성, 70년 공채 전통 잇는다…하반기 삼성직무적성검사 실시",
+   "pubDate": "2026-10-25",
+   "source": {
+    "id": "naver_news",
+    "name": "네이버 뉴스 검색(Pool 기업별)",
+    "type": "언론"
+   },
+   "collectedAt": "2026-12-18T18:35:15+09:00",
+   "lastCheckedAt": "2026-12-18T18:35:15+09:00",
+   "cname": "삼성그룹",
+   "matchedBy": "제목",
+   "entities": [
+    "삼성전자",
+    "삼성디스플레이",
+    "삼성전기",
+    "삼성SDS",
+    "삼성바이오로직스",
+    "삼성물산"
+   ],
+   "year": 2026,
+   "half": "하",
+   "kind": "신입",
+   "stages": {
+    "test": {
+     "s": "2026-10-17",
+     "e": "2026-10-17",
+     "p": "d",
+     "raw": "삼성전자 감독관이 지난 17일 삼성전자 인재개발원(경기도 수원)에서 삼성직무적성검사(GSAT) 응시자를 대상으로 예비 소집을 진행하고 있다./사진 제공=삼성"
+    }
+   },
+   "changes": [],
+   "status": "자동 수집"
+  },
+  {
+   "id": "c9c5136e7769a924",
+   "url": "https://www.pressian.com/pages/articles/2026102213021632196?utm_source=naver&utm_medium=search",
+   "title": "\"우주를 향한 날개짓\"… 전북 고교생 6명, 한국항공우주산업(KAI) 채용 '...",
+   "pubDate": "2026-10-22",
+   "source": {
+    "id": "naver_news",
+    "name": "네이버 뉴스 검색(Pool 기업별)",
+    "type": "언론"
+   },
+   "collectedAt": "2026-12-18T18:34:13+09:00",
+   "lastCheckedAt": "2026-12-18T18:34:13+09:00",
+   "cname": "KAI",
+   "matchedBy": "제목",
+   "entities": [],
+   "year": 2026,
+   "half": "하",
+   "kind": "신입",
+   "stages": {
+    "fin": {
+     "s": "2026-10-22",
+     "e": "2026-10-22",
+     "p": "d",
+     "raw": "전북특별자치도교육청은 도내 직업계고 3학년 학생 6명이 대한민국 항공우주 산업의 선두 주자인 한국항공우주산업(KAI)의 '채용연계형 직무교육과정'에 최종 합격했다고 22일 밝혔다"
+    }
+   },
+   "changes": [],
+   "status": "자동 수집"
+  },
+  {
+   "id": "26925713a3028b56",
+   "url": "https://www.news2day.co.kr/article/20261016500183",
+   "title": "[취준생을 위하여(319)] \"AI 잘 써야 취업한다\"… LG CNS가 보여준 채용...",
+   "pubDate": "2026-10-17",
+   "source": {
+    "id": "naver_news",
+    "name": "네이버 뉴스 검색(Pool 기업별)",
+    "type": "언론"
+   },
+   "collectedAt": "2026-12-18T18:35:27+09:00",
+   "lastCheckedAt": "2026-12-18T18:35:27+09:00",
+   "cname": "LG CNS",
+   "matchedBy": "제목",
+   "entities": [],
+   "year": 2026,
+   "half": "하",
+   "kind": "신입",
+   "stages": {
+    "doc": {
+     "s": "2026-09-10",
+     "e": "2026-09-10",
+     "p": "d",
+     "raw": "실제 LG CNS는 지난 9월 10일 AI와 로보틱스, 컨설팅, DX 엔지니어 등 9개 직무에서 세 자릿수 규모의 신입사원 모집에 나섰다"
+    },
+    "post": {
+     "s": "2026-09-01",
+     "e": "2026-09-01",
+     "p": "m",
+     "raw": "LG CNS, 9월 하반기 신입 채용에 AI 활용 평가 신설"
     }
    },
    "changes": [],
@@ -1102,43 +936,41 @@
    "status": "자동 수집"
   },
   {
-   "id": "e42cee17d741aa4f",
-   "url": "https://sports.hankooki.com/news/articleView.html?idxno=6940109",
-   "title": "[건설소식] 삼성물산 건설부문·대우건설·호반그룹·현대건설·GS건설·...",
-   "pubDate": "2026-09-21",
+   "id": "f62291935f2e7c85",
+   "url": "https://www.fetv.co.kr/news/articleView.html?idxno=310443",
+   "title": "두산건설, 21일부터 하반기 신입사원 서류접수… 8개 분야 모집",
+   "pubDate": "2026-09-18",
    "source": {
     "id": "naver_news",
     "name": "네이버 뉴스 검색(Pool 기업별)",
     "type": "언론"
    },
-   "collectedAt": "2026-12-18T13:24:42+09:00",
-   "lastCheckedAt": "2026-12-18T13:24:42+09:00",
-   "cname": "삼성그룹",
+   "collectedAt": "2026-12-18T18:32:13+09:00",
+   "lastCheckedAt": "2026-12-18T18:32:13+09:00",
+   "cname": "두산",
    "matchedBy": "제목",
-   "entities": [
-    "삼성물산"
-   ],
+   "entities": [],
    "year": 2026,
    "half": "하",
    "kind": "신입",
    "stages": {
     "doc": {
-     "s": "2026-10-11",
-     "e": "2026-10-11",
+     "s": "2026-09-21",
+     "e": "2026-09-21",
      "p": "d",
-     "raw": "지원서 접수는 오는 24일부터 10월11일까지 호반그룹 채용사이트에서 진행된다"
+     "raw": "서류 접수는 오는 21일 오전 10시부터 다음 달 2일 오후 6시까지 받는다"
     },
-    "fin": {
-     "s": "2027-01-01",
-     "e": "2027-01-31",
-     "p": "m",
-     "raw": "이후 서류전형과 인성검사, 면접전형 등을 거쳐 최종 합격자를 선발하며 입사는 2027년 1월 예정이다"
+    "join": {
+     "s": "2026-12-21",
+     "e": "2026-12-31",
+     "p": "x",
+     "raw": "최종 합격자는 12월 말 입사한다"
     },
     "post": {
-     "s": "2026-09-24",
-     "e": "2026-09-24",
+     "s": "2026-09-21",
+     "e": "2026-09-21",
      "p": "d",
-     "raw": "지원서 접수는 오는 24일부터 10월11일까지 호반그룹 채용사이트에서 진행된다"
+     "raw": "두산건설, 21일부터 하반기 신입사원 서류접수… 8개 분야 모집"
     }
    },
    "changes": [],
@@ -1180,7 +1012,161 @@
    "status": "자동 수집"
   },
   {
-   "id": "570aa9968258640b",
+   "id": "a20680fb94b09741",
+   "url": "https://www.news2day.co.kr/article/20260916500189",
+   "title": "[JOB리포트] KAI 하반기 공채, 현직자가 말하는 SW·생산기술 실전 역량...",
+   "pubDate": "2026-09-16",
+   "source": {
+    "id": "naver_news",
+    "name": "네이버 뉴스 검색(Pool 기업별)",
+    "type": "언론"
+   },
+   "collectedAt": "2026-12-18T18:33:43+09:00",
+   "lastCheckedAt": "2026-12-18T18:33:43+09:00",
+   "cname": "KAI",
+   "matchedBy": "제목",
+   "entities": [],
+   "year": 2026,
+   "half": "하",
+   "kind": "신입",
+   "stages": {
+    "doc": {
+     "s": "2026-09-21",
+     "e": "2026-09-21",
+     "p": "d",
+     "raw": "KAI, 21일까지 하반기 대졸 공채…SW·생산기술 등 전 직군 모집"
+    }
+   },
+   "changes": [],
+   "status": "자동 수집",
+   "alsoReportedBy": [
+    {
+     "url": "https://www.goodmorningcc.com/news/articleView.html?idxno=451702",
+     "title": "KAI, 하반기 신입사원 공채…AI·항공전자 등 미래 인재 뽑는다",
+     "source": "네이버 뉴스 검색(Pool 기업별)",
+     "pubDate": "2026-09-03"
+    },
+    {
+     "url": "https://www.webeconomy.co.kr/news/articleView.html?idxno=2287275",
+     "title": "KAI, 하반기 대졸 신입사원 공채…전국 20여 개 대학서 채용설명회",
+     "source": "네이버 뉴스 검색(Pool 기업별)",
+     "pubDate": "2026-09-02"
+    },
+    {
+     "url": "http://www.newslock.co.kr/news/articleView.html?idxno=135364",
+     "title": "[대한민국 굿잡스] KAI, 하반기 대졸 신입사원 공채…AI·항공전자 등 미...",
+     "source": "네이버 뉴스 검색(Pool 기업별)",
+     "pubDate": "2026-09-02"
+    },
+    {
+     "url": "http://www.econonews.co.kr/news/articleView.html?idxno=443763",
+     "title": "KAI, 하반기 대졸 신입사원 공채…\"연구개발,  사업 등 미래 항공우주 인...",
+     "source": "네이버 뉴스 검색(Pool 기업별)",
+     "pubDate": "2026-09-02"
+    },
+    {
+     "url": "http://www.sisacast.kr/news/articleView.html?idxno=99489",
+     "title": "KAI, 하반기 대졸 신입 공채…21일까지 서류 접수",
+     "source": "네이버 뉴스 검색(Pool 기업별)",
+     "pubDate": "2026-09-02"
+    }
+   ]
+  },
+  {
+   "id": "91292f5dfa1791aa",
+   "url": "https://www.mk.co.kr/article/12149456",
+   "title": "신입 채용 가뭄 속 LG CNS 공채 떴다...9개 직무 세 자릿수 선발",
+   "pubDate": "2026-09-10",
+   "source": {
+    "id": "naver_news",
+    "name": "네이버 뉴스 검색(Pool 기업별)",
+    "type": "언론"
+   },
+   "collectedAt": "2026-12-18T18:35:31+09:00",
+   "lastCheckedAt": "2026-12-18T18:35:31+09:00",
+   "cname": "LG CNS",
+   "matchedBy": "제목",
+   "entities": [],
+   "year": 2026,
+   "half": "하",
+   "kind": "신입",
+   "stages": {
+    "doc": {
+     "s": "2026-09-14",
+     "e": "2026-09-14",
+     "p": "d",
+     "raw": "접수는 14일까지다"
+    }
+   },
+   "changes": [],
+   "status": "자동 수집",
+   "alsoReportedBy": [
+    {
+     "url": "https://www.smartbizn.com/news/articleView.html?idxno=153532",
+     "title": "LG CNS, AI·로보틱스 등 9개 직무 신입 채용",
+     "source": "네이버 뉴스 검색(Pool 기업별)",
+     "pubDate": "2026-09-10"
+    }
+   ]
+  },
+  {
+   "id": "90bd6043739384e0",
+   "url": "https://www.sisajournal-e.com/news/articleView.html?idxno=423616",
+   "title": "삼성SDS·LG CNS, 하반기 신입 공채 동시 돌입",
+   "pubDate": "2026-09-10",
+   "source": {
+    "id": "naver_news",
+    "name": "네이버 뉴스 검색(Pool 기업별)",
+    "type": "언론"
+   },
+   "collectedAt": "2026-12-18T18:35:35+09:00",
+   "lastCheckedAt": "2026-12-18T18:35:35+09:00",
+   "cname": "삼성그룹",
+   "matchedBy": "제목",
+   "entities": [
+    "삼성전자",
+    "삼성디스플레이",
+    "삼성SDI",
+    "삼성전기",
+    "삼성SDS",
+    "삼성바이오로직스",
+    "삼성물산",
+    "삼성중공업"
+   ],
+   "year": 2026,
+   "half": "하",
+   "kind": "신입",
+   "stages": {
+    "doc": {
+     "s": "2026-09-15",
+     "e": "2026-09-15",
+     "p": "d",
+     "raw": "지원서 접수는 오는 15일까지 삼성 채용 홈페이지 삼성커리어스에서 진행되며 채용 절차는 9월 직무적합성 평가, 10월 삼성직무적성검사(GSAT), 11월 면접, 건강검진 순으로 이어진다"
+    },
+    "int1": {
+     "s": "2026-11-01",
+     "e": "2026-11-30",
+     "p": "m",
+     "raw": "지원서 접수는 오는 15일까지 삼성 채용 홈페이지 삼성커리어스에서 진행되며 채용 절차는 9월 직무적합성 평가, 10월 삼성직무적성검사(GSAT), 11월 면접, 건강검진 순으로 이어진다"
+    },
+    "post": {
+     "s": "2026-09-08",
+     "e": "2026-09-08",
+     "p": "d",
+     "raw": "삼성그룹은 지난 8일부터 2026년 하반기 신입 공개채용 절차를 시작했다"
+    },
+    "test": {
+     "s": "2026-10-01",
+     "e": "2026-10-31",
+     "p": "m",
+     "raw": "지원서 접수는 오는 15일까지 삼성 채용 홈페이지 삼성커리어스에서 진행되며 채용 절차는 9월 직무적합성 평가, 10월 삼성직무적성검사(GSAT), 11월 면접, 건강검진 순으로 이어진다"
+    }
+   },
+   "changes": [],
+   "status": "자동 수집"
+  },
+  {
+   "id": "ecb96e205c08534e",
    "url": "https://www.newsis.com/view/NISX20260908_0003780642",
    "title": "하반기 대기업 채용 '각양각색'…삼성·포스코·두산 '공채' vs SK·현대차...",
    "pubDate": "2026-09-08",
@@ -1213,19 +1199,13 @@
      "e": "2026-11-30",
      "p": "m",
      "raw": "서류 접수 이후 이달 직무적합성 평가를 거쳐, 다음달 삼성직무적성검사(GSAT) 또는 실기 방식의 소프트웨어(SW) 역량 테스트, 11월 면접을 거쳐 최종 합격자를 선발한다"
-    },
-    "post": {
-     "s": "2026-09-01",
-     "e": "2026-09-01",
-     "p": "d",
-     "raw": "현대차는 이달 1일부터 14일까지 연구개발·디자인·생산·제조 등 6개 부문에서 92개 채용 공고를 통해 신입사원을 모집한다"
     }
    },
    "changes": [],
    "status": "자동 수집"
   },
   {
-   "id": "8bbef4e344d6d83f",
+   "id": "3f5b758b9967e464",
    "url": "http://www.iminju.net/news/articleView.html?idxno=169229",
    "title": "삼성·포스코·두산 공채, 현대차·SK·LG 수시채용…하반기 채용 시작",
    "pubDate": "2026-09-08",
@@ -1258,12 +1238,6 @@
      "e": "2026-11-30",
      "p": "m",
      "raw": "채용은 서류접수 이후 이달 직무적합성 평가를 시작으로 다음달 삼성직무적성검사(GSAT) 또는 실기 방식의 소프트웨어(SW) 역량 테스트, 11월 면접 순으로 진행된다"
-    },
-    "post": {
-     "s": "2026-09-01",
-     "e": "2026-09-01",
-     "p": "d",
-     "raw": "현대차는 이달 1일부터 14일까지 연구개발·디자인·생산·제조 등 6개 부문에서 92개 채용 공고를 통해 신입사원을 모집한다"
     }
    },
    "changes": [],
@@ -1301,53 +1275,55 @@
    "status": "자동 수집"
   },
   {
-   "id": "296aee6f031ca6c5",
-   "url": "https://www.job-post.co.kr/news/articleView.html?idxno=226012",
-   "title": "\"9월 놓치면 늦는다\"…롯데·현대모비스·한화 등 하반기 신입채용 본격...",
-   "pubDate": "2026-09-03",
+   "id": "d47ce94e165018cf",
+   "url": "https://www.sedaily.com/article/20088269?ref=naver",
+   "title": "“삼성 하반기 공채 시작”…19개 관계사 6000명 모집",
+   "pubDate": "2026-09-08",
    "source": {
     "id": "naver_news",
     "name": "네이버 뉴스 검색(Pool 기업별)",
     "type": "언론"
    },
-   "collectedAt": "2026-12-18T13:23:54+09:00",
-   "lastCheckedAt": "2026-12-18T13:23:54+09:00",
-   "cname": "현대모비스",
+   "collectedAt": "2026-12-18T18:35:51+09:00",
+   "lastCheckedAt": "2026-12-18T18:35:51+09:00",
+   "cname": "삼성그룹",
    "matchedBy": "제목",
-   "entities": [],
+   "entities": [
+    "삼성전자"
+   ],
    "year": 2026,
    "half": "하",
    "kind": "신입",
    "stages": {
     "doc": {
-     "s": "2026-09-10",
-     "e": "2026-09-10",
+     "s": "2026-09-15",
+     "e": "2026-09-15",
      "p": "d",
-     "raw": "롯데백화점은 오는 10일까지 2026년 하반기 신입사원을 모집한다"
+     "raw": "지원서는 8일부터 15일까지 채용 홈페이지 ‘삼성커리어스’에서 접수하며, AI·반도체·바이오 등 첨단 기술 분야 인재를 집중 선발한다는 방침이다"
     },
     "post": {
-     "s": "2026-08-28",
-     "e": "2026-08-28",
+     "s": "2026-09-08",
+     "e": "2026-09-08",
      "p": "d",
-     "raw": "공식 채용 홈페이지에도 해당 공고가 8월 28일부터 9월 14일까지 접수 중인 것으로 확인된다"
+     "raw": "지원서는 8일부터 15일까지 채용 홈페이지 ‘삼성커리어스’에서 접수하며, AI·반도체·바이오 등 첨단 기술 분야 인재를 집중 선발한다는 방침이다"
     }
    },
    "changes": [],
    "status": "자동 수집"
   },
   {
-   "id": "6e5aef4f8f349bcf",
-   "url": "https://www.asiatime.co.kr/article/20260903500050",
-   "title": "[HR 뉴스브리핑] 롯데백화점, 한화에어로스페이스 등 하반기 신입 채용...",
-   "pubDate": "2026-09-03",
+   "id": "1b8170445db25d7b",
+   "url": "https://www.etnews.com/20260904000280",
+   "title": "정유 살아나자…GS칼텍스·HD현대오일뱅크 '동반 채용'",
+   "pubDate": "2026-09-04",
    "source": {
     "id": "naver_news",
     "name": "네이버 뉴스 검색(Pool 기업별)",
     "type": "언론"
    },
-   "collectedAt": "2026-12-18T13:23:59+09:00",
-   "lastCheckedAt": "2026-12-18T13:23:59+09:00",
-   "cname": "한화에어로스페이스",
+   "collectedAt": "2026-12-18T18:32:17+09:00",
+   "lastCheckedAt": "2026-12-18T18:32:17+09:00",
+   "cname": "HD현대",
    "matchedBy": "제목",
    "entities": [],
    "year": 2026,
@@ -1355,39 +1331,16 @@
    "kind": "신입",
    "stages": {
     "doc": {
-     "s": "2026-09-10",
-     "e": "2026-09-10",
+     "s": "2026-09-22",
+     "e": "2026-09-22",
      "p": "d",
-     "raw": "현대모비스는 오는 9월 10일까지 '2026년 하반기 신입 채용'을 진행한다"
-    }
-   },
-   "changes": [],
-   "status": "자동 수집"
-  },
-  {
-   "id": "db26127754a5d3d0",
-   "url": "http://www.beyondpost.co.kr/view.php?ud=20260903084113167446a9e4dd7f_30",
-   "title": "롯데백화점·현대모비스 등 하반기 신입 채용…기업별 일정은",
-   "pubDate": "2026-09-03",
-   "source": {
-    "id": "naver_news",
-    "name": "네이버 뉴스 검색(Pool 기업별)",
-    "type": "언론"
-   },
-   "collectedAt": "2026-12-18T13:24:04+09:00",
-   "lastCheckedAt": "2026-12-18T13:24:04+09:00",
-   "cname": "현대모비스",
-   "matchedBy": "제목",
-   "entities": [],
-   "year": 2026,
-   "half": "하",
-   "kind": "신입",
-   "stages": {
-    "doc": {
-     "s": "2026-09-03",
-     "e": "2026-09-03",
+     "raw": "업체별로 HD현대오일뱅크는 오는 22일 오후 3시까지 서류 접수를 받는다"
+    },
+    "post": {
+     "s": "2026-09-01",
+     "e": "2026-09-01",
      "p": "d",
-     "raw": "채용 플랫폼 진학사 캐치는 주요 기업의 신입 채용 일정과 모집 분야를 3일 공개했다"
+     "raw": "4일 업계에 따르면 HD현대오일뱅크는 지난 1일부터, GS칼텍스는 2일부터 각각 채용 원서 접수를 시작했다"
     }
    },
    "changes": [],
@@ -1431,7 +1384,7 @@
    ]
   },
   {
-   "id": "dd199817e0e9a368",
+   "id": "a2f9e26029763b14",
    "url": "https://www.gosiweek.com/article/1065564416051776",
    "title": "롯데백화점·현대모비스·한화에어로스페이스·에이피알 등 하반기 신입...",
    "pubDate": "2026-09-03",
@@ -1449,12 +1402,6 @@
    "half": "하",
    "kind": "신입",
    "stages": {
-    "doc": {
-     "s": "2026-09-10",
-     "e": "2026-09-10",
-     "p": "d",
-     "raw": "롯데쇼핑은 오는 9월 10일까지 롯데백화점 하반기 신입사원을 모집한다"
-    },
     "post": {
      "s": "2026-09-01",
      "e": "2026-09-01",
@@ -1524,53 +1471,139 @@
    "status": "자동 수집"
   },
   {
-   "id": "56283284a7c1b9f6",
-   "url": "http://www.4th.kr/news/articleView.html?idxno=2114027",
-   "title": "[산업소식] 현대차 '썸머 페스타'…최대 300만원 혜택",
-   "pubDate": "2026-07-01",
+   "id": "ad28791d80945abf",
+   "url": "https://www.newspost.kr/news/articleView.html?idxno=222719",
+   "title": "마사회, 체험형 청년인턴 채용...현대위아, 신입 공채 실시 [JOB PICK]",
+   "pubDate": "2026-05-05",
    "source": {
     "id": "naver_news",
     "name": "네이버 뉴스 검색(Pool 기업별)",
     "type": "언론"
    },
-   "collectedAt": "2026-12-18T13:25:43+09:00",
-   "lastCheckedAt": "2026-12-18T13:25:43+09:00",
+   "collectedAt": "2026-12-18T18:32:25+09:00",
+   "lastCheckedAt": "2026-12-18T18:32:25+09:00",
+   "cname": "현대위아",
+   "matchedBy": "제목",
+   "entities": [],
+   "year": 2026,
+   "half": "상",
+   "kind": "신입",
+   "stages": {
+    "doc": {
+     "s": "2026-05-15",
+     "e": "2026-05-15",
+     "p": "d",
+     "raw": "원서 접수는 5월 1일부터 15일 오후 4시까지 채용 홈페이지를 통해 진행된다"
+    },
+    "int1": {
+     "s": "2026-06-14",
+     "e": "2026-06-14",
+     "p": "d",
+     "raw": "전형은 서류와 면접으로 진행되며 오는 6월 14일부터 근무를 시작한다"
+    },
+    "post": {
+     "s": "2026-05-01",
+     "e": "2026-05-01",
+     "p": "d",
+     "raw": "원서 접수는 5월 1일부터 15일 오후 4시까지 채용 홈페이지를 통해 진행된다"
+    }
+   },
+   "changes": [],
+   "status": "자동 수집"
+  },
+  {
+   "id": "8e289bb25902d13f",
+   "url": "https://www.newsgn.com/news/articleView.html?idxno=543847",
+   "title": "국립창원대학교 '효성중공업 Insight Academy', 공채 합격자 등 취업자 1...",
+   "pubDate": "2026-03-31",
+   "source": {
+    "id": "naver_news",
+    "name": "네이버 뉴스 검색(Pool 기업별)",
+    "type": "언론"
+   },
+   "collectedAt": "2026-12-18T18:32:51+09:00",
+   "lastCheckedAt": "2026-12-18T18:32:51+09:00",
+   "cname": "효성",
+   "matchedBy": "제목",
+   "entities": [],
+   "year": 2026,
+   "half": "상",
+   "kind": "신입",
+   "stages": {
+    "fin": {
+     "s": "2026-03-31",
+     "e": "2026-03-31",
+     "p": "d",
+     "raw": "국립창원대학교(총장 박민원)는 효성중공업㈜ 2026년도 1분기 신입사원 공개채용에서 ‘효성중공업 Insight Academy’ 수료자 6명이 최종 합격했다고 31일 밝혔다"
+    }
+   },
+   "changes": [],
+   "status": "자동 수집",
+   "alsoReportedBy": [
+    {
+     "url": "https://www.veritas-a.com/news/articleView.html?idxno=603810",
+     "title": "국립창원대 '효성중공업 Insight Academy', 효성중공업 공채 합격자 등 취...",
+     "source": "네이버 뉴스 검색(Pool 기업별)",
+     "pubDate": "2026-03-31"
+    }
+   ]
+  },
+  {
+   "id": "e8f3bac96258bea5",
+   "url": "https://www.donga.com/news/Economy/article/all/20260316/133541954/2",
+   "title": "현대차, 171개 분야 20일부터 공채… 기업들 동참 ‘일자리 춘풍’",
+   "pubDate": "2026-03-17",
+   "source": {
+    "id": "naver_news",
+    "name": "네이버 뉴스 검색(Pool 기업별)",
+    "type": "언론"
+   },
+   "collectedAt": "2026-12-18T18:33:31+09:00",
+   "lastCheckedAt": "2026-12-18T18:33:31+09:00",
    "cname": "현대자동차",
    "matchedBy": "제목",
    "entities": [],
-   "year": 2027,
+   "year": 2026,
    "half": "상",
    "kind": "신입",
    "stages": {
     "doc": {
-     "s": "2026-08-31",
-     "e": "2026-08-31",
+     "s": "2026-04-03",
+     "e": "2026-04-03",
      "p": "d",
-     "raw": "접수 기간은 8월 1일부터 31일까지다"
+     "raw": "현대차는 20일부터 다음 달 3일까지 연구개발·디자인·생산제조·사업기획·경영지원·정보기술(IT) 등 전 분야에 걸쳐 신입과 경력사원 입사 지원서를 채용 공식 홈페이지에서 접수한다고 16일 밝혔다"
     },
     "post": {
-     "s": "2026-08-01",
-     "e": "2026-08-01",
+     "s": "2026-03-20",
+     "e": "2026-03-20",
      "p": "d",
-     "raw": "접수 기간은 8월 1일부터 31일까지다"
+     "raw": "현대차는 20일부터 다음 달 3일까지 연구개발·디자인·생산제조·사업기획·경영지원·정보기술(IT) 등 전 분야에 걸쳐 신입과 경력사원 입사 지원서를 채용 공식 홈페이지에서 접수한다고 16일 밝혔다"
     }
    },
    "changes": [],
-   "status": "자동 수집"
+   "status": "자동 수집",
+   "alsoReportedBy": [
+    {
+     "url": "https://www.donga.com/news/Economy/article/all/20260316/133540098/1",
+     "title": "현대차 20일부터 상반기 공채…대기업 채용시장 ‘춘풍’",
+     "source": "네이버 뉴스 검색(Pool 기업별)",
+     "pubDate": "2026-03-16"
+    }
+   ]
   },
   {
-   "id": "b7a4dbfe5b53297a",
-   "url": "https://news.dealsitetv.com/articles/170200",
-   "title": "[모빌로그] 현대모비스, 협력사 SW 인재확보 지원 사격 外",
-   "pubDate": "2026-05-12",
+   "id": "57f3b320dd11118b",
+   "url": "https://www.etnews.com/20260206000219",
+   "title": "램리서치, 반도체 제조 테크니션 100명 공개 채용",
+   "pubDate": "2026-02-06",
    "source": {
     "id": "naver_news",
     "name": "네이버 뉴스 검색(Pool 기업별)",
     "type": "언론"
    },
-   "collectedAt": "2026-12-18T13:24:22+09:00",
-   "lastCheckedAt": "2026-12-18T13:24:22+09:00",
-   "cname": "현대모비스",
+   "collectedAt": "2026-12-18T18:35:52+09:00",
+   "lastCheckedAt": "2026-12-18T18:35:52+09:00",
+   "cname": "램리서치코리아",
    "matchedBy": "제목",
    "entities": [],
    "year": 2026,
@@ -1578,40 +1611,28 @@
    "kind": "신입",
    "stages": {
     "doc": {
-     "s": "2026-05-19",
-     "e": "2026-05-19",
+     "s": "2026-02-12",
+     "e": "2026-02-12",
      "p": "d",
-     "raw": "지원서 접수는 이달 19일 16시까지 한온시스템 채용 홈페이지를 통해 온라인으로 진행된다"
-    },
-    "int2": {
-     "s": "2026-06-01",
-     "e": "2026-06-30",
-     "p": "m",
-     "raw": "이후 서류 전형 합격자를 대상으로 6월 중 1·2차 면접 및 인적성을 거쳐, 7월 중 최종 입사자를 선발할 예정이다"
-    },
-    "join": {
-     "s": "2026-07-01",
-     "e": "2026-07-31",
-     "p": "m",
-     "raw": "이후 서류 전형 합격자를 대상으로 6월 중 1·2차 면접 및 인적성을 거쳐, 7월 중 최종 입사자를 선발할 예정이다"
+     "raw": "접수 시한은 오는 12일 오후 5시까지다"
     }
    },
    "changes": [],
    "status": "자동 수집"
   },
   {
-   "id": "c54d21e45a56bb24",
-   "url": "http://www.weeklytoday.com/news/articleView.html?idxno=775257",
-   "title": "[자동차업계 동향] 기아ㆍKGMㆍ한국타이어ㆍ한온시스템(5.12)",
-   "pubDate": "2026-05-12",
+   "id": "bdca13ff7d6e83af",
+   "url": "https://www.kyongbuk.co.kr/news/articleView.html?idxno=4059815",
+   "title": "OCI·동국씨엠 등 국내 주요 기업, 연말 앞두고 하반기·2026 상반기 채용...",
+   "pubDate": "2025-12-18",
    "source": {
     "id": "naver_news",
     "name": "네이버 뉴스 검색(Pool 기업별)",
     "type": "언론"
    },
-   "collectedAt": "2026-12-18T13:24:25+09:00",
-   "lastCheckedAt": "2026-12-18T13:24:25+09:00",
-   "cname": "기아",
+   "collectedAt": "2026-12-18T18:34:48+09:00",
+   "lastCheckedAt": "2026-12-18T18:34:48+09:00",
+   "cname": "OCI",
    "matchedBy": "제목",
    "entities": [],
    "year": 2026,
@@ -1619,40 +1640,28 @@
    "kind": "신입",
    "stages": {
     "doc": {
-     "s": "2026-05-19",
-     "e": "2026-05-19",
+     "s": "2025-12-22",
+     "e": "2025-12-22",
      "p": "d",
-     "raw": "- 19일 접수 마감...3개월 실무 후 정규직 전환"
-    },
-    "int1": {
-     "s": "2026-06-01",
-     "e": "2026-06-30",
-     "p": "m",
-     "raw": "서류 합격자를 대상으로 6월 중 면접과 인적성 검사를 진행하며, 7월 중 최종 입사자를 선발할 예정이다"
-    },
-    "join": {
-     "s": "2026-07-01",
-     "e": "2026-07-31",
-     "p": "m",
-     "raw": "서류 합격자를 대상으로 6월 중 면접과 인적성 검사를 진행하며, 7월 중 최종 입사자를 선발할 예정이다"
+     "raw": "먼저 OCI는 오는 22일까지 ‘2026 상반기 채용연계형 인턴 수시채용’을 진행한다"
     }
    },
    "changes": [],
    "status": "자동 수집"
   },
   {
-   "id": "7e5aedf14ecea7e5",
-   "url": "https://www.asiatime.co.kr/article/20260507500041",
-   "title": "[HR 뉴스브리핑] 현대백화점그룹·포스코 등… 주요기업 채용 '활발'",
-   "pubDate": "2026-05-07",
+   "id": "b43cc961b544f2be",
+   "url": "https://www.gosiweek.com/article/1065566040626466",
+   "title": "유한양행·OCI·한국야쿠르트·동국씨엠·켄뷰코리아 등 12월 인턴·신입...",
+   "pubDate": "2025-12-18",
    "source": {
     "id": "naver_news",
     "name": "네이버 뉴스 검색(Pool 기업별)",
     "type": "언론"
    },
-   "collectedAt": "2026-12-18T13:26:11+09:00",
-   "lastCheckedAt": "2026-12-18T13:26:11+09:00",
-   "cname": "포스코그룹",
+   "collectedAt": "2026-12-18T18:34:49+09:00",
+   "lastCheckedAt": "2026-12-18T18:34:49+09:00",
+   "cname": "OCI",
    "matchedBy": "제목",
    "entities": [],
    "year": 2026,
@@ -1660,41 +1669,16 @@
    "kind": "신입",
    "stages": {
     "doc": {
-     "s": "2026-05-11",
-     "e": "2026-05-11",
+     "s": "2025-12-22",
+     "e": "2025-12-22",
      "p": "d",
-     "raw": "유니드는 오는 5월 11일까지 '2026년 신입·경력 수시채용'을 진행한다"
-    }
-   },
-   "changes": [],
-   "status": "자동 수집"
-  },
-  {
-   "id": "dc874b59e631d96d",
-   "url": "https://www.pointdaily.co.kr/news/articleView.html?idxno=297207",
-   "title": "삼성·LG·SK·현대차 '인재 확보 전쟁' ... 2026 상반기 채용 시장 '역대...",
-   "pubDate": "2026-03-20",
-   "source": {
-    "id": "naver_news",
-    "name": "네이버 뉴스 검색(Pool 기업별)",
-    "type": "언론"
-   },
-   "collectedAt": "2026-12-18T13:25:54+09:00",
-   "lastCheckedAt": "2026-12-18T13:25:54+09:00",
-   "cname": "삼성그룹",
-   "matchedBy": "제목",
-   "entities": [
-    "삼성전자"
-   ],
-   "year": 2026,
-   "half": "상",
-   "kind": "신입",
-   "stages": {
+     "raw": "OCI는 12월 22일까지 ‘2026년 상반기 채용연계형 인턴 수시채용’을 진행 중이다"
+    },
     "post": {
-     "s": "2026-03-19",
-     "e": "2026-03-19",
-     "p": "d",
-     "raw": "[포인트데일리 성창훈 기자] 2026년 상반기 국내 주요 대기업들이 지난 19일부터 일제히 신입사원 채용 공고를 게시하거나 서류 접수를 시작하며 얼어붙었던 고용 시장에 온기를 불어넣고 있다"
+     "s": "2025-12-01",
+     "e": "2025-12-01",
+     "p": "m",
+     "raw": "유한양행·OCI·한국야쿠르트·동국씨엠·켄뷰코리아 등 12월 인턴·신입 채용 러시"
     }
    },
    "changes": [],
@@ -1722,42 +1706,213 @@
    "snippet": "인공지능(AI)이 반도체 설계와 생산 현장을 넘어 신입사원 채용부터 임원 성과 평가에 이르기까지 기업... 김 교수에 따르면 삼성전자와 SK하이닉스는 서류전형에서 채용 공고에 명시된 직무별 요구 역량과 지원자의..."
   },
   {
-   "id": "s98397c5f72ae671",
-   "url": "https://www.mt.co.kr/industry/2026/11/18/2026111719472865366",
-   "title": "\"정년 연장·채용 확대\" 폭주하는 현대차노조",
-   "pubDate": "2026-11-18",
+   "id": "s1de577c0e09ce0b",
+   "url": "https://www.jibs.co.kr/news/replay/viewNewsReplayDetail/2026121118124883150?feed=na",
+   "title": "영주고, 2년 연속 삼성전자 최종 합격자 배출",
+   "pubDate": "2026-12-11",
    "source": {
     "id": "naver_news",
     "name": "네이버 뉴스 검색(Pool 기업별)",
     "type": "언론"
    },
-   "collectedAt": "2026-12-18T13:22:22+09:00",
-   "cname": "현대자동차",
+   "collectedAt": "2026-12-18T18:36:04+09:00",
+   "cname": "삼성전자",
    "matchedBy": "제목",
    "year": 2026,
    "half": "하",
    "kind": "신입",
-   "keyword": "채용 확대",
-   "snippet": "17일 자동차업계와 노동계에 따르면 현대차·기아와 현대제철 5개 지회, 현대로템·현대케피코 노조는 이날 국회에서 정년연장 입법을 촉구하는 기자회견을 열었다. 정년연장과 국내고용 유지·확대, 신규인력 채용을..."
+   "keyword": "최종 합격",
+   "snippet": "신주원 학생은 올해 열린 제61회 전국기능경기대회 사이버보안 직종에서 전국 1위와 삼성전자 후원상을 동시에 석권했습니다. 영주고는 지난해에 이어 2년 연속 사이버보안 직종에서 삼성전자 최종 합격자를 배출했습니다."
   },
   {
-   "id": "sba9213ceb954e65",
-   "url": "http://www.dailypop.kr/news/articleView.html?idxno=103633",
-   "title": "쿠팡풀필먼트서비스 공개채용·현대차그룹 공모전·교보생명 장학 사업...",
+   "id": "s02e47cf7504df42",
+   "url": "https://www.megaeconomy.co.kr/news/newsview.php?ncode=1065602008527299",
+   "title": "HD현대·롯데 석화 통합법인 'H&L Advanced' 출범 첫 공채…두 자릿수 채...",
    "pubDate": "2026-10-22",
    "source": {
     "id": "naver_news",
     "name": "네이버 뉴스 검색(Pool 기업별)",
     "type": "언론"
    },
-   "collectedAt": "2026-12-18T13:22:31+09:00",
-   "cname": "현대자동차",
+   "collectedAt": "2026-12-18T18:34:17+09:00",
+   "cname": "HD현대",
    "matchedBy": "제목",
    "year": 2026,
    "half": "하",
-   "kind": "산학",
+   "kind": "신입",
+   "keyword": "공채",
+   "snippet": "HD현대케미칼과 롯데대산석화의 통합법인 H&L Advanced(에이치앤앨 어드밴스드)가 출범 이후 첫 신입사원 공개채용에 나선다. 석유화학 업계의 공급과잉에 대응한 사업재편에 이어 신규 인력 확보를 통해 조직 경쟁력을..."
+  },
+  {
+   "id": "sa1c4f277885f0ce",
+   "url": "https://www.slist.kr/news/articleView.html?idxno=767919",
+   "title": "신세계·동원·한솔·효성...추석 앞두고 그룹사 공채 잇따라",
+   "pubDate": "2026-09-22",
+   "source": {
+    "id": "naver_news",
+    "name": "네이버 뉴스 검색(Pool 기업별)",
+    "type": "언론"
+   },
+   "collectedAt": "2026-12-18T18:34:29+09:00",
+   "cname": "효성",
+   "matchedBy": "제목",
+   "year": 2026,
+   "half": "하",
+   "kind": "신입",
+   "keyword": "공채",
+   "snippet": "HS효성그룹은 공채를 앞두고 채용설명회를 개최한다. 사진=진학사 캐치 금융보안원은 9월 30일까지... 채용 절차는 △지원서 접수 △1차 필기전형 △2차 필기전형 △1차 면접 △2차 면접 △최종합격 순이며, 분야에..."
+  },
+  {
+   "id": "scfc4c1f407bb662",
+   "url": "https://www.gosiweek.com/article/1065564318984980",
+   "title": "신세계·동원·한솔그룹·HS효성 신입 공채…추석 앞두고 대기업 채용",
+   "pubDate": "2026-09-22",
+   "source": {
+    "id": "naver_news",
+    "name": "네이버 뉴스 검색(Pool 기업별)",
+    "type": "언론"
+   },
+   "collectedAt": "2026-12-18T18:34:32+09:00",
+   "cname": "효성",
+   "matchedBy": "제목",
+   "year": 2026,
+   "half": "하",
+   "kind": "신입",
+   "keyword": "공채",
+   "snippet": "임원면접, 최종합격 순이다. 오는 29일에는 캐치TV 유튜브 채널을 통한 라이브 채용설명회도 열린다. 참여를 원하는 구직자는 캐치 홈페이지에서 사전 신청하면 된다. HS효성그룹은 하반기 신입사원 공채를 앞두고..."
+  },
+  {
+   "id": "s5ad829cb1b29075",
+   "url": "https://www.seoulfn.com/news/articleView.html?idxno=638309",
+   "title": "[건설브리핑] 두산건설, 신입사원 공개채용 외",
+   "pubDate": "2026-09-18",
+   "source": {
+    "id": "naver_news",
+    "name": "네이버 뉴스 검색(Pool 기업별)",
+    "type": "언론"
+   },
+   "collectedAt": "2026-12-18T18:33:12+09:00",
+   "cname": "두산",
+   "matchedBy": "제목",
+   "year": 2026,
+   "half": "하",
+   "kind": "신입",
    "keyword": "공개채용",
-   "snippet": "■ 현대차·기아, 외부 개발자 참여 '차량용 앱 개발 공모전' 개최 현대자동차·기아는 대학(원)생과 일반... ■ 쿠팡풀필먼트서비스, 첫 정규직 전문대졸 공채 '물류리더 START 1기' 확대 쿠팡풀필먼트서비스(CFS)는..."
+   "snippet": "두산건설은 '2026년도 하반기 신입사원 공개채용'을 실시한다고 18일 밝혔다. 모집 분야는 건축시공... 무주덕유산리조트, 겨울 스키 시즌권 1차 특가 판매 부영그룹 무주덕유산리조트는 26/27 동계 시즌 스키 시즌권 '1차..."
+  },
+  {
+   "id": "s4e95116a9e90086",
+   "url": "https://www.newsis.com/view/NISX20260916_0003792326",
+   "title": "조현준 회장의 '인문학 예찬' 결실…효성 문과생 공채, 산업계 변화 이...",
+   "pubDate": "2026-09-17",
+   "source": {
+    "id": "naver_news",
+    "name": "네이버 뉴스 검색(Pool 기업별)",
+    "type": "언론"
+   },
+   "collectedAt": "2026-12-18T18:34:36+09:00",
+   "cname": "효성",
+   "matchedBy": "제목",
+   "year": 2026,
+   "half": "하",
+   "kind": "신입",
+   "keyword": "공채",
+   "snippet": "17일 업계에 따르면 효성그룹은 최근 '2026년 인문대학생 신입사원 채용' 절차를 마치고 최종 합격자를 선발했다. 합격자 수는 세 자릿수로 알려졌다. 효성이 1966년 창사 이후 인문계열 전공자만을 대상으로 공개채용을..."
+  },
+  {
+   "id": "s06fda7a2e494c36",
+   "url": "https://www.asiatime.co.kr/article/20260911500079",
+   "title": "삼성·효성·한국타이어 등 하반기 신입 채용 잇따라",
+   "pubDate": "2026-09-12",
+   "source": {
+    "id": "naver_news",
+    "name": "네이버 뉴스 검색(Pool 기업별)",
+    "type": "언론"
+   },
+   "collectedAt": "2026-12-18T18:34:40+09:00",
+   "cname": "삼성그룹",
+   "matchedBy": "제목",
+   "year": 2026,
+   "half": "하",
+   "kind": "신입",
+   "keyword": "신입 채용",
+   "snippet": "현재 삼성그룹을 비롯해 효성그룹, 한국타이어앤테크놀로지, 두림야스카와, 한독, 한화손보 등이 채용을... 채용 절차는 △서류전형 △인적성전형 △면접전형 △채용검진 △최종합격 순으로 진행된다...."
+  },
+  {
+   "id": "sbd69870c84ec7ba",
+   "url": "http://www.kdfnews.com/news/articleView.html?idxno=187877",
+   "title": "삼성·효성·한국타이어 채용 시계…신입 공채 마감일 줄이어",
+   "pubDate": "2026-09-11",
+   "source": {
+    "id": "naver_news",
+    "name": "네이버 뉴스 검색(Pool 기업별)",
+    "type": "언론"
+   },
+   "collectedAt": "2026-12-18T18:34:44+09:00",
+   "cname": "삼성그룹",
+   "matchedBy": "제목",
+   "year": 2026,
+   "half": "하",
+   "kind": "신입",
+   "keyword": "공채",
+   "snippet": "진학사 캐치는 삼성그룹과 효성그룹, 한국타이어앤테크놀로지 등 주요 기업이 하반기 신입 채용을... 한독 신입 공채는 전공과 관계없이 지원할 수 있으며 최종 합격자는 11월 입사 예정이다. 한화손해보험은..."
+  },
+  {
+   "id": "s83c17895ce87c33",
+   "url": "https://news.dealsitetv.com/articles/175874",
+   "title": "[재계 투데이] LG CNS, 9개 직무 신입사원 채용 外",
+   "pubDate": "2026-09-10",
+   "source": {
+    "id": "naver_news",
+    "name": "네이버 뉴스 검색(Pool 기업별)",
+    "type": "언론"
+   },
+   "collectedAt": "2026-12-18T18:35:23+09:00",
+   "cname": "LG CNS",
+   "matchedBy": "제목",
+   "year": 2026,
+   "half": "하",
+   "kind": "신입",
+   "keyword": "신입사원",
+   "snippet": "대상으로 채용 연계 행사도 진행하는 등 국내외 인재 확보를 확대하고 있다. 회사는 AI와 로보틱스 등 핵심 사업 분야를 중심으로 신입 인력을 육성할 계획이다. ◆LS일렉트릭, 한국중부발전과 재생에너지 협력..."
+  },
+  {
+   "id": "s06a8542f4e2b2ae",
+   "url": "https://www.mt.co.kr/tech/2026/09/10/2026091014481122663",
+   "title": "LG CNS, 하반기 세 자릿수 신입 공채…생성형 AI 활용 역량 검사 진행",
+   "pubDate": "2026-09-10",
+   "source": {
+    "id": "naver_news",
+    "name": "네이버 뉴스 검색(Pool 기업별)",
+    "type": "언론"
+   },
+   "collectedAt": "2026-12-18T18:35:31+09:00",
+   "cname": "LG CNS",
+   "matchedBy": "제목",
+   "year": 2026,
+   "half": "하",
+   "kind": "신입",
+   "keyword": "공채",
+   "snippet": "LG CNS(LG씨엔에스)가 9개 직무에서 세 자릿수 규모의 신입사원을 채용하며 미래 핵심 사업을 이끌 우수 인재를 확보하고 나섰다. LG CNS는 오는 14일까지 △AI △로보틱스 △컨설팅 △DX 엔지니어 △클라우드 AM(앱..."
+  },
+  {
+   "id": "sab81ff83c766adc",
+   "url": "https://www.lcnews.co.kr/news/articleView.html?idxno=208056",
+   "title": "LG CNS, AI·로보틱스 등 9개 직무 세 자릿수 신입 채용",
+   "pubDate": "2026-09-10",
+   "source": {
+    "id": "naver_news",
+    "name": "네이버 뉴스 검색(Pool 기업별)",
+    "type": "언론"
+   },
+   "collectedAt": "2026-12-18T18:35:43+09:00",
+   "cname": "LG CNS",
+   "matchedBy": "제목",
+   "year": 2026,
+   "half": "하",
+   "kind": "신입",
+   "keyword": "신입 채용",
+   "snippet": "실무면접, 최종면접 순이다. 필기전형은 인적성검사와 'CNS 특화검사'로 구성된다. LG CNS는 최신 기술·산업... AI 직무 합격자는 금융과 공공, 제조, 물류 등 여러 산업을 대상으로 고객 맞춤형 AI 모델과 에이전틱 AI..."
   },
   {
    "id": "s97522752ab8062a",
@@ -1796,6 +1951,44 @@
    "kind": "신입",
    "keyword": "공채",
    "snippet": "이처럼 인력 효율화에 집중해온 LG디스플레이가 신입사원 채용을 재개한 것은 인력 감축 중심의 기조에서 벗어나 차세대 기술 경쟁력을 이끌 인재를 선별적으로 충원하는 단계로 전환한 것으로 풀이된다...."
+  },
+  {
+   "id": "sb50a43954ef8696",
+   "url": "http://www.gndomin.com/news/articleView.html?idxno=487841",
+   "title": "KAI 하반기 신입 공채, 전국 대학서 인재 찾는다",
+   "pubDate": "2026-09-02",
+   "source": {
+    "id": "naver_news",
+    "name": "네이버 뉴스 검색(Pool 기업별)",
+    "type": "언론"
+   },
+   "collectedAt": "2026-12-18T18:33:51+09:00",
+   "cname": "KAI",
+   "matchedBy": "제목",
+   "year": 2026,
+   "half": "하",
+   "kind": "신입",
+   "keyword": "공채",
+   "snippet": "▲ 김종출 KAI 사장(오른쪽)과 최교진 교육부 장관이 1일 업무협약식에서 기념촬영을 하고 있다. /KAI 한국항공우주산업㈜(KAI)이 2026년 하반기 대졸 신입사원 공개채용에 나섰다. 연구개발과 운영, 사업, 경영 등 전..."
+  },
+  {
+   "id": "s65eb1732f27e1d0",
+   "url": "https://www.newspost.kr/news/articleView.html?idxno=225397",
+   "title": "KAI, 하반기 대졸 신입사원 공채 모집",
+   "pubDate": "2026-09-02",
+   "source": {
+    "id": "naver_news",
+    "name": "네이버 뉴스 검색(Pool 기업별)",
+    "type": "언론"
+   },
+   "collectedAt": "2026-12-18T18:33:57+09:00",
+   "cname": "KAI",
+   "matchedBy": "제목",
+   "year": 2026,
+   "half": "하",
+   "kind": "신입",
+   "keyword": "공채",
+   "snippet": "한국항공우주산업(KAI)은 오는 9월 1일부터 21일까지 2026년 하반기 대졸 신입사원 공개채용을 실시한다고... KAI는 캠퍼스 리크루팅도 병행한다. 오는 18일까지 서울대, 연세대, 고려대, KAIST 등 전국 20여개 대학을..."
   }
  ]
 }
