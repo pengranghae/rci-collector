@@ -94,6 +94,33 @@ def title_ok(src: dict, title: str) -> bool:
     return not any(k in t for k in src.get("exclude_title", []))
 
 
+def company_words(pool: list[dict], cname: str | None) -> set[str]:
+    """매칭된 기업을 가리키는 말(기업명·별칭·계열사)."""
+    if not cname:
+        return set()
+    c = next((x for x in pool if x["name"] == cname), None)
+    words = {cname}
+    if c:
+        words |= {a.rstrip("*") for a in c.get("aliases", [])} | set(c.get("members", []))
+    return {w for w in words if len(w) >= 2}
+
+
+ROUNDUP = ["·", "ㆍ", "外", " 등 ", " 등…", "브리핑", "소식", "동향", "서머리", "리포트", "모음", "종합"]
+
+
+def is_roundup(title: str) -> bool:
+    """여러 기업 소식을 묶은 기사인지(제목 기준). 이런 기사는 문장마다 다른 회사 이야기라 기업 이름 확인이 필요하다."""
+    return any(k in (title or "") for k in ROUNDUP)
+
+
+def keep_company_sentences(stages: dict, words: set[str]) -> dict:
+    """언론 기사용: 날짜를 뽑은 문장에 그 기업 이름이 있는 전형만 남긴다.
+    여러 기업을 묶은 기사('롯데·현대모비스·한화 등')에서 다른 회사 일정이 붙는 일을 막는다."""
+    if not words:
+        return stages
+    return {k: v for k, v in stages.items() if any(w.lower() in (v.get("raw") or "").lower() for w in words)}
+
+
 def strip_html(s: str) -> str:
     return html_to_text(s)["text"] if s and "<" in s else (s or "")
 
@@ -105,6 +132,8 @@ def process_page(store: Store, pool: list[dict], src: dict, url: str, title: str
         pub = date.today()
     ex = extract_schedule(title, text, pub)
     m = match_company(title, text, pool, src.get("default_company"))
+    if src.get("sentence_company") and m["cname"] and is_roundup(title):
+        ex["stages"] = keep_company_sentences(ex["stages"], company_words(pool, m["cname"]))
     h = hashlib.sha1(text.encode("utf-8")).hexdigest()
     if not ex["stages"]:
         sig = signal_hit(title, src.get("signal_keywords") or SIGNAL_DEFAULT)
@@ -322,7 +351,7 @@ def export_signals(store: Store, cfg: dict, srcs: dict) -> list[dict]:
     return out
 
 
-def export_inbox(store: Store, cfg: dict, path: Path) -> int:
+def export_inbox(store: Store, cfg: dict, path: Path, pool: list[dict] | None = None) -> int:
     srcs = {s["id"]: s for s in cfg["sources"]}
     since = (date.today() - timedelta(days=cfg["lookback_days"])).isoformat()
     cands = []
@@ -332,6 +361,10 @@ def export_inbox(store: Store, cfg: dict, path: Path) -> int:
         if d["source_id"] in srcs and not title_ok(srcs[d["source_id"]], d["title"]):
             continue
         stages = store.extractions(d["url"])
+        if pool is not None and srcs.get(d["source_id"], {}).get("sentence_company") and d["cname"] and is_roundup(d["title"]):
+            stages = keep_company_sentences(stages, company_words(pool, d["cname"]))
+            if not stages:
+                continue
         s = srcs.get(d["source_id"], {"id": d["source_id"], "name": d["source_id"], "type": "공식"})
         cands.append({
             "id": candidate_id(d["url"], d["cname"], stages),
@@ -405,7 +438,7 @@ def main(argv: list[str] | None = None) -> int:
                 log.info("== %s: 대상 %d · 일정 있음 %d · 동향 %d · 신규 %d · 변경 %d · 오류 %d", src["name"], st["items"], st["kept"], st.get("signals", 0), st["new"], st["changed"], len(st["errors"]))
                 if st["errors"] and not st["kept"] and not st.get("signals"):
                     code = 1
-        n = export_inbox(store, cfg, base / cfg.get("inbox_file", "inbox.json"))
+        n = export_inbox(store, cfg, base / cfg.get("inbox_file", "inbox.json"), pool)
         log.info("inbox.json 작성: 일정 후보 %d건", n)
         store.log_run(started, summary)
     finally:
