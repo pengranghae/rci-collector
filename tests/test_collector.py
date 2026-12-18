@@ -165,7 +165,7 @@ class NewsH(BaseHTTPRequestHandler):
         base = f"http://127.0.0.1:{self.server.server_port}"
         p = self.path.split("?")[0]
         if p == "/v1/search/news.json":
-            NewsH.api_headers.append(self.headers.get("X-Naver-Client-Id"))
+            NewsH.api_headers.append(self.headers.get("X-NCP-APIGW-API-KEY-ID"))
             from urllib.parse import parse_qs, urlparse
             q = parse_qs(urlparse(self.path).query).get("query", [""])[0]
             items = [{"title": "<b>기아</b>, 하반기 신입사원 공개채용", "originallink": base + "/news/n1", "link": "https://n.news.naver.com/x",
@@ -259,6 +259,18 @@ class NewsFlow(unittest.TestCase):
         self.assertEqual(NewsH.hits.count("/news/a1"), n_a1)
         self.assertEqual({c["id"] for c in self.inbox()["candidates"]}, ids)
         self.assertEqual([x["id"] for x in self.inbox()["signals"]], [x["id"] for x in sig])
+
+    def test_naver_daily_cap(self):
+        import os
+        os.environ["NAVER_CLIENT_ID"], os.environ["NAVER_CLIENT_SECRET"] = "test-id", "test-secret"
+        cfg = json.loads(Path(self.cfg).read_text(encoding="utf-8"))
+        cfg["sources"][2]["daily_call_limit"] = 3
+        Path(self.cfg).write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
+        collect.main(["--config", self.cfg])
+        collect.main(["--config", self.cfg])  # 같은 날 두 번째 실행: 남은 상한만큼만
+        self.assertEqual(sum(1 for h in NewsH.hits if h.startswith("/v1/")), 3)
+        st = {x["source_id"]: x for x in self.inbox()["sources"]}["naver_news"]
+        self.assertIn("상한", st["last_error"] or "")
 
     def test_naver_without_key_is_skipped(self):
         import os

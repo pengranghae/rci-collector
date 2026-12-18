@@ -68,6 +68,7 @@
       "kind": "naver_news",
       "_설명": "네이버 검색 API 키가 있을 때만 동작(없으면 자동으로 건너뜀). README_actions.md 6장 참고.",
       "queries": ["{name} 신입 채용", "{name} 공채", "{name} 최종합격"],
+      "daily_call_limit": 600,
       "tiers": [],
       "display": 20,
       "max_items": 120

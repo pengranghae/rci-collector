@@ -38,4 +38,6 @@ GitHub 서버에서 각 출처(삼성·SK하이닉스 뉴스룸 등)가 접속�
    - 이름 `NAVER_CLIENT_SECRET` → 값: Client Secret
 4. 다음 실행부터 「네이버 뉴스 검색(Pool 기업별)」 출처가 동작합니다. 키가 없으면 이 출처만 조용히 건너뜁니다.
 
+**2026년부터 검색 API는 NAVER API HUB(네이버 클라우드)에서 발급**: 콘솔 → NAVER API HUB → Application 등록(뉴스) → 인증 정보의 Client ID/Secret을 위 두 Secret에 넣는다. 수집기는 API Hub 주소(`naverapihub.apigw.ntruss.com/search/v1/news`)와 헤더(`X-NCP-APIGW-API-KEY-ID` / `X-NCP-APIGW-API-KEY`)를 쓴다(config.json의 `api_url`·`id_header`·`secret_header`로 변경 가능). 수집기 자체 하루 호출 상한 `daily_call_limit`(기본 600), 콘솔 한도는 월 30,000 · 일 1,000으로 설정해 둠.
+
 회사 PC(run.bat)에서 쓸 때는 명령 프롬프트에서 `set NAVER_CLIENT_ID=...`, `set NAVER_CLIENT_SECRET=...` 를 먼저 입력하고 실행합니다. 키는 config.json 등 파일에 적지 마세요(저장소에 올라가면 공개됩니다).

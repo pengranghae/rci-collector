@@ -25,6 +25,9 @@ CREATE TABLE IF NOT EXISTS source_status (
 CREATE TABLE IF NOT EXISTS checked (
   url TEXT PRIMARY KEY, source_id TEXT, checked_at TEXT
 );
+CREATE TABLE IF NOT EXISTS api_usage (
+  source_id TEXT, day TEXT, calls INTEGER DEFAULT 0, PRIMARY KEY (source_id, day)
+);
 CREATE TABLE IF NOT EXISTS runs (
   id INTEGER PRIMARY KEY AUTOINCREMENT, started_at TEXT, finished_at TEXT, summary TEXT
 );
@@ -107,6 +110,14 @@ class Store:
 
     def mark_checked(self, url: str, source_id: str) -> None:
         self.db.execute("INSERT OR REPLACE INTO checked (url, source_id, checked_at) VALUES (?,?,?)", (url, source_id, now()))
+
+    # ---- 검색 API 하루 호출 수(상한 확인용) ----
+    def api_calls_today(self, source_id: str) -> int:
+        r = self.db.execute("SELECT calls FROM api_usage WHERE source_id=? AND day=?", (source_id, now()[:10])).fetchone()
+        return r["calls"] if r else 0
+
+    def count_api_call(self, source_id: str) -> None:
+        self.db.execute("INSERT INTO api_usage (source_id, day, calls) VALUES (?,?,1) ON CONFLICT(source_id, day) DO UPDATE SET calls=calls+1", (source_id, now()[:10]))
 
     # ---- 출처 상태 ----
     def source_result(self, source_id: str, name: str, ok: bool, error: str | None, items: int, signals: int = 0):

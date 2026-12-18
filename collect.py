@@ -113,7 +113,10 @@ def process_page(store: Store, pool: list[dict], src: dict, url: str, title: str
     return {"new": is_new, "changes": len(changes)}
 
 
-NAVER_API = "https://openapi.naver.com/v1/search/news.json"
+# 네이버 검색 API는 2026년부터 NAVER API HUB(네이버 클라우드)로 옮겨 감. 예전 개발자센터 주소·헤더는 2027-06-30 종료 예정.
+# 주소·헤더 이름은 config.json 출처 설정(api_url / id_header / secret_header)으로 바꿀 수 있다.
+NAVER_API = "https://naverapihub.apigw.ntruss.com/search/v1/news"
+NAVER_ID_HEADER, NAVER_SECRET_HEADER = "X-NCP-APIGW-API-KEY-ID", "X-NCP-APIGW-API-KEY"
 
 
 def _naver_clean(s: str) -> str:
@@ -133,17 +136,25 @@ def naver_queries(src: dict, pool: list[dict]) -> list[tuple[str, str]]:
     return out
 
 
-def naver_items(fetcher: Fetcher, src: dict, pool: list[dict], stat: dict) -> tuple[list[dict], int]:
+def naver_items(fetcher: Fetcher, src: dict, pool: list[dict], stat: dict, store: Store | None = None) -> tuple[list[dict], int]:
     """네이버 뉴스 검색 API로 기사 목록을 모은다. 키는 환경변수(NAVER_CLIENT_ID / NAVER_CLIENT_SECRET)."""
     cid, secret = os.environ.get("NAVER_CLIENT_ID", "").strip(), os.environ.get("NAVER_CLIENT_SECRET", "").strip()
     if not cid or not secret:
         return [], -1
     api = src.get("api_url", NAVER_API)
-    hdr = {"X-Naver-Client-Id": cid, "X-Naver-Client-Secret": secret}
+    hdr = {src.get("id_header", NAVER_ID_HEADER): cid, src.get("secret_header", NAVER_SECRET_HEADER): secret}
+    # 하루 호출 상한(안전장치): 수집기 쪽에서도 센다. 네이버 콘솔의 '한도 및 알림'과 별개
+    cap = int(src.get("daily_call_limit", 600))
     items, ok = [], 0
     for q, cname in naver_queries(src, pool):
+        if store is not None and store.api_calls_today(src["id"]) >= cap:
+            stat["errors"].append(f"하루 호출 상한 {cap}회 도달 — 나머지 검색은 내일")
+            log.warning("네이버 하루 호출 상한 %d회 도달, 남은 검색 건너뜀", cap)
+            break
         url = f"{api}?query={quote(q)}&display={int(src.get('display', 20))}&sort=date"
         try:
+            if store is not None:
+                store.count_api_call(src["id"])
             data = fetcher.get_api_json(url, hdr)
             ok += 1
         except FetchError as e:
@@ -151,6 +162,10 @@ def naver_items(fetcher: Fetcher, src: dict, pool: list[dict], stat: dict) -> tu
             log.warning("검색 실패 [%s]: %s", q, e)
             if "HTTP 401" in str(e) or "HTTP 403" in str(e):
                 break  # 키 문제면 나머지도 똑같이 실패하므로 멈춘다
+            continue
+        if not isinstance(data, dict) or "items" not in data:
+            stat["errors"].append(f"[{q}] 응답 형식이 예상과 다름: {str(data)[:200]}")
+            log.warning("검색 응답 형식 다름 [%s]: %s", q, str(data)[:200])
             continue
         got = data.get("items", [])
         log.info("검색 [%s]: %d건", q, len(got))
@@ -190,7 +205,7 @@ def collect_source(store: Store, fetcher: Fetcher, pool: list[dict], src: dict, 
     since = date.today() - timedelta(days=cfg["lookback_days"])
     limit = int(src.get("max_items", cfg["max_items_per_source"]))
     if src.get("kind") == "naver_news":
-        items, feeds_ok = naver_items(fetcher, src, pool, stat)
+        items, feeds_ok = naver_items(fetcher, src, pool, stat, store)
         if feeds_ok < 0:
             log.info("  네이버 검색 키(NAVER_CLIENT_ID / NAVER_CLIENT_SECRET)가 없어 건너뜀")
             stat["skipped"] = "키 없음"
